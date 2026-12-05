@@ -175,12 +175,12 @@ if result:
         comments = st.text_area("Comments / confusion points")
         fb = st.form_submit_button("Save feedback (session)")
         if fb:
-            items = st.session_state.get("mvp_feedback", [])
+            items = st.session_state.get("mvp_feedback_items", [])
             items.append({"at": utc_now_iso(), "useful": useful, "unnecessary": unnecessary, "trust": trust, "comments": comments})
-            st.session_state["mvp_feedback"] = items
+            st.session_state["mvp_feedback_items"] = items
             st.success("Feedback saved in session (exportable by copy/download in future iteration).")
-    if st.session_state.get("mvp_feedback"):
-        st.dataframe(st.session_state["mvp_feedback"], use_container_width=True)
+    if st.session_state.get("mvp_feedback_items"):
+        st.dataframe(st.session_state["mvp_feedback_items"], use_container_width=True)
 
 st.divider()
 st.caption("Privacy: do not enter sensitive personal information. This prototype does not connect to Urban Company accounts or perform bookings.")

@@ -313,7 +313,7 @@ def page_theme_analysis(df: pd.DataFrame) -> None:
                 prog.progress(i / total)
                 status.write(f"Classifying {i}/{total}...")
 
-            results = classify_records(todo)
+            results = classify_records(todo, progress_callback=cb)
             # merge back
             by_id = {r.get("record_id"): r for r in results}
             all_records = load_records()
@@ -332,6 +332,10 @@ def page_theme_analysis(df: pd.DataFrame) -> None:
             ok = sum(1 for r in results if r.get("classification_status") == "classified")
             err = sum(1 for r in results if r.get("classification_status") == "error")
             skipped = sum(1 for r in results if r.get("classification_status") == "skipped")
+            first_error = next(
+                (str(r.get("classification_error", "")) for r in results if r.get("classification_status") == "error"),
+                "",
+            )
             st.session_state["last_classification_report"] = {
                 "attempted": len(results),
                 "classified": ok,
@@ -339,7 +343,9 @@ def page_theme_analysis(df: pd.DataFrame) -> None:
                 "skipped": skipped,
                 "model": results[0].get("classification_model", "") if results else "",
                 "ran_at": utc_now_iso(),
-                "notes": "AI output is hypothesis/supporting extraction and requires human validation.",
+                "first_error": first_error[:300],
+                "notes": "AI output is hypothesis/supporting extraction and requires human validation. "
+                         "Errors are usually provider rate limits; retry later with a smaller batch.",
             }
             status.write(f"Done. Classified: {ok}, Errors: {err}, Skipped: {skipped}. Updated records: {updated}.")
             st.rerun()
@@ -831,6 +837,39 @@ def page_delivery_workspace(df: pd.DataFrame) -> None:
     ])
     st.data_editor(risks, num_rows="dynamic", use_container_width=True, key="risk_rows")
     st.caption("Update this register for the final selected MVP and target segment.")
+
+    st.subheader("Presentation Summary (maximum 10 slides)")
+    slides = pd.DataFrame([
+        {"slide": "1. Title", "message_led_title": "Evidence-led home-care retention hypothesis", "content_status": "Draft", "notes": "Title, one-line scope, links to both apps. No personal names."},
+        {"slide": "2. Business metric decomposition", "message_led_title": "The outcome is a second qualifying booking within 90 days, not app engagement", "content_status": "Defined", "notes": "North Star, leading indicator, product outcome, guardrail."},
+        {"slide": "3. AI Discovery Engine", "message_led_title": "The engine converts public feedback into traceable evidence, not opinions", "content_status": "Built", "notes": "Ingest → clean → classify → embed/search → evidence-backed insights → evidence log."},
+        {"slide": "4. Discovery findings", "message_led_title": "Public evidence points to recurring trust, reliability and support-resolution frictions", "content_status": "Preliminary public-data finding", "notes": "Use actual counts and source links from the Evidence Log; do not generalize to all customers."},
+        {"slide": "5. User research", "message_led_title": "Primary research must confirm which friction changes repeat behaviour", "content_status": "Pending survey/interviews", "notes": "Insert real survey/interview findings only after collection; keep synthetic data out."},
+        {"slide": "6. Target segment and problem", "message_led_title": "Start with a narrow, evidence-backed segment and one decision moment", "content_status": "Pending final selection", "notes": "Show journey, root-cause hypothesis, assumptions requiring validation."},
+        {"slide": "7. Solution and MVP", "message_led_title": "A non-promotional plan assistant helps customers decide the next home-care step", "content_status": "Prototype built", "notes": "No booking/payments; abstains when context is insufficient; explains why."},
+        {"slide": "8. MVP testing", "message_led_title": "Testing must show usefulness, trust and no unnecessary recommendations", "content_status": "Pending 3 real user tests", "notes": "Use the exported template; report observed behaviour and corrections, not invented results."},
+        {"slide": "9. Success metrics", "message_led_title": "Measure task completion and correct abstention alongside welfare guardrails", "content_status": "Defined", "notes": "Include tool-selection accuracy, unsupported recommendation rate, unnecessary recommendation rate."},
+        {"slide": "10. Risks and limitations", "message_led_title": "Evidence gaps and provider/rate-limit risks are explicit, monitored and bounded", "content_status": "Defined", "notes": "Sampling bias, silent non-returners, AI hallucination, privacy, low adoption."},
+    ])
+    st.dataframe(slides, use_container_width=True, hide_index=True)
+    st.caption("Draft only. Replace pending placeholders with real research/testing outputs before presenting.")
+
+    st.subheader("Submission Checklist")
+    checklist = pd.DataFrame([
+        {"deliverable": "Public discovery engine", "requirement": "Deployable and publicly accessible", "status": "Deployed", "location": "Streamlit discovery app URL"},
+        {"deliverable": "Public customer-facing MVP", "requirement": "Separate app, not a generic chatbot", "status": "Deployed", "location": "Streamlit MVP URL"},
+        {"deliverable": "Evidence log export", "requirement": "Traceable sources and evidence payload", "status": "Export available", "location": "AI Evidence Log page"},
+        {"deliverable": "Public feedback dataset", "requirement": "Public/permitted data only", "status": "Collected", "location": "data/raw/all_public_reviews.csv (local; not committed)"},
+        {"deliverable": "Survey responses", "requirement": "10–15+ real responses", "status": "Pending user upload", "location": "Primary Research Integration page"},
+        {"deliverable": "Golden dataset", "requirement": "At least 20 manual labels", "status": "Pending", "location": "AI Evidence Log page"},
+        {"deliverable": "Correction log", "requirement": "2–3 genuine corrections", "status": "Pending", "location": "AI Evidence Log page"},
+        {"deliverable": "MVP user testing", "requirement": "At least 3 real users, no fabricated results", "status": "Pending", "location": "Delivery Workspace template"},
+        {"deliverable": "Presentation summary", "requirement": "Maximum 10 slides with message-led titles", "status": "Draft outline", "location": "This page + docs/presentation_summary.md"},
+        {"deliverable": "Secrets hygiene", "requirement": ".env and keys not committed", "status": "Confirmed", "location": "Git tracked files"},
+        {"deliverable": "No private UC data", "requirement": "No account access, bookings or private analytics", "status": "Confirmed by design", "location": "Both apps"},
+    ])
+    st.dataframe(checklist, use_container_width=True, hide_index=True)
+    st.caption("Update statuses with real evidence before submission. Do not mark pending items complete without evidence.")
 
 def main() -> None:
     _init_state()
