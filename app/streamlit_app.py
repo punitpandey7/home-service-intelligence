@@ -840,12 +840,12 @@ def page_delivery_workspace(df: pd.DataFrame) -> None:
 
     st.subheader("Presentation Summary (maximum 10 slides)")
     slides = pd.DataFrame([
-        {"slide": "1. Title", "message_led_title": "Evidence-led home-care retention hypothesis", "content_status": "Draft", "notes": "Title, one-line scope, links to both apps. No personal names."},
+        {"slide": "1. Title", "message_led_title": "Evidence-led home-care next-step hypothesis", "content_status": "Draft", "notes": "Title, one-line scope, links to both apps. No personal names."},
         {"slide": "2. Business metric decomposition", "message_led_title": "The outcome is a second qualifying booking within 90 days, not app engagement", "content_status": "Defined", "notes": "North Star, leading indicator, product outcome, guardrail."},
         {"slide": "3. AI Discovery Engine", "message_led_title": "The engine converts public feedback into traceable evidence, not opinions", "content_status": "Built", "notes": "Ingest → clean → classify → embed/search → evidence-backed insights → evidence log."},
         {"slide": "4. Discovery findings", "message_led_title": "Public evidence points to recurring trust, reliability and support-resolution frictions", "content_status": "Preliminary public-data finding", "notes": "Use actual counts and source links from the Evidence Log; do not generalize to all customers."},
-        {"slide": "5. User research", "message_led_title": "Primary research must confirm which friction changes repeat behaviour", "content_status": "Pending survey/interviews", "notes": "Insert real survey/interview findings only after collection; keep synthetic data out."},
-        {"slide": "6. Target segment and problem", "message_led_title": "Start with a narrow, evidence-backed segment and one decision moment", "content_status": "Pending final selection", "notes": "Show journey, root-cause hypothesis, assumptions requiring validation."},
+        {"slide": "5. User research", "message_led_title": "Convenience drives use, but the next step after service is often unclear", "content_status": "Survey synthesized (9 responses)", "notes": "Use docs/survey_synthesis.md; small sample, directional only. Interviews still pending."},
+        {"slide": "6. Target segment and problem", "message_led_title": "After a service, customers need a clear next step — not a push to book", "content_status": "Provisional selection", "notes": "See docs/problem_hypothesis.md; validate with more responses and 3 MVP tests."},
         {"slide": "7. Solution and MVP", "message_led_title": "A non-promotional plan assistant helps customers decide the next home-care step", "content_status": "Prototype built", "notes": "No booking/payments; abstains when context is insufficient; explains why."},
         {"slide": "8. MVP testing", "message_led_title": "Testing must show usefulness, trust and no unnecessary recommendations", "content_status": "Pending 3 real user tests", "notes": "Use the exported template; report observed behaviour and corrections, not invented results."},
         {"slide": "9. Success metrics", "message_led_title": "Measure task completion and correct abstention alongside welfare guardrails", "content_status": "Defined", "notes": "Include tool-selection accuracy, unsupported recommendation rate, unnecessary recommendation rate."},
@@ -860,11 +860,11 @@ def page_delivery_workspace(df: pd.DataFrame) -> None:
         {"deliverable": "Public customer-facing MVP", "requirement": "Separate app, not a generic chatbot", "status": "Deployed", "location": "Streamlit MVP URL"},
         {"deliverable": "Evidence log export", "requirement": "Traceable sources and evidence payload", "status": "Export available", "location": "AI Evidence Log page"},
         {"deliverable": "Public feedback dataset", "requirement": "Public/permitted data only", "status": "Collected", "location": "data/raw/all_public_reviews.csv (local; not committed)"},
-        {"deliverable": "Survey responses", "requirement": "10–15+ real responses", "status": "Pending user upload", "location": "Primary Research Integration page"},
-        {"deliverable": "Golden dataset", "requirement": "At least 20 manual labels", "status": "Pending", "location": "AI Evidence Log page"},
-        {"deliverable": "Correction log", "requirement": "2–3 genuine corrections", "status": "Pending", "location": "AI Evidence Log page"},
+        {"deliverable": "Survey responses", "requirement": "10-15+ real responses", "status": "Partial (9 responses)", "location": "docs/survey_responses.csv + docs/survey_synthesis.md"},
+        {"deliverable": "Golden dataset", "requirement": "At least 20 manual labels", "status": "Done (24 labels)", "location": "data/golden/golden_labels.json + AI Evidence Log"},
+        {"deliverable": "Correction log", "requirement": "2-3 genuine corrections", "status": "Done (3 corrections)", "location": "data/golden/corrections.json + AI Evidence Log"},
         {"deliverable": "MVP user testing", "requirement": "At least 3 real users, no fabricated results", "status": "Pending", "location": "Delivery Workspace template"},
-        {"deliverable": "Presentation summary", "requirement": "Maximum 10 slides with message-led titles", "status": "Draft outline", "location": "This page + docs/presentation_summary.md"},
+        {"deliverable": "Presentation summary", "requirement": "Maximum 10 slides with message-led titles", "status": "Draft updated", "location": "This page + docs/presentation_summary.md"},
         {"deliverable": "Secrets hygiene", "requirement": ".env and keys not committed", "status": "Confirmed", "location": "Git tracked files"},
         {"deliverable": "No private UC data", "requirement": "No account access, bookings or private analytics", "status": "Confirmed by design", "location": "Both apps"},
     ])
