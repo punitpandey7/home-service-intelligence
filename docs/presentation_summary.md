@@ -1,6 +1,6 @@
 ﻿# Presentation Summary (Maximum 10 Slides)
 
-Status: draft with real public-data numbers filled in where available. Replace every `[pending]` item with real evidence before presenting. Do not invent findings, quotes, testimonials, usage numbers, or test results.
+Status: updated draft for submission. Public data + 9 survey responses included. Replace remaining `[pending]` items with real evidence before presenting. Do not invent findings, quotes, testimonials, usage numbers, or test results.
 
 ## Slide 1 — Title
 **Message-led title:** Public customer signals can guide a safer home-care next-step experience
@@ -32,21 +32,22 @@ Status: draft with real public-data numbers filled in where available. Replace e
 - Signals seen in public text: cancellations/no-shows, extra/unclear charges, hard-to-reach support/chatbot loops, refund/slot issues, some explicit “won’t return/uninstall” statements (small count).
 - Limitation: app-store/public reviews are biased toward vocal users; no private retention data; city/category mostly missing.
 
-## Slide 5 — User research
-**Message-led title:** Primary research needs to confirm the real “what next?” moment
+## Slide 5 — User research (survey)
+**Message-led title:** Convenience brings users in, but the next step after service is often unclear
 
-- `[pending]` Real Google Form survey results (10–15+ responses).
-- `[pending]` Interview notes/synthesis.
-- Report sample size, method, exact questions, and contradictory evidence.
-- Do not include synthetic responses as real research.
+- Survey: 9 responses (8 used UC in last 6 months), 2026-11-24 to 2026-12-09. Small/directional sample.
+- 90-day repeat: Yes 3, No 4, Not sure 2. After service: booked UC again 3, used local provider 2, no need 2, managed myself 1, postponed 1.
+- Reasons: convenience/good service for repeats; “no need”, “local person quicker for small repairs”, and price/quality concerns for non-repeat.
+- Asked for: proactive service calendar, easy rebooking of same trusted professional + quick slots, post-service handling.
+- Limitation: only 9 responses; no interviews completed yet.
 
-## Slide 6 — Target segment and problem (provisional)
-**Message-led title:** After a service issue, customers need a clear and trustworthy next step
+## Slide 6 — Target segment and problem (provisional selection)
+**Message-led title:** After a service, customers need a clear next step — not a push to book
 
-- Provisional segment: urban households who had a home service and faced an unresolved issue or uncertainty afterward.
-- Provisional problem: people don’t know whether to wait, self-check, escalate, or book again — and support friction makes this worse.
-- Evidence basis: support/resolution, reliability, pricing, and cancellation complaints in public data; explicit/inferred non-return signals are present but small.
-- `[pending]` Final segment/problem selection after survey + interviews.
+- Segment: urban households who completed a UC home service in the last 3–6 months and hit a “what next?” moment.
+- Problem: when there’s no need, they shouldn’t be pushed; when there’s a small issue/uncertainty, support friction and unclear next steps create frustration and lower confidence.
+- Evidence: public support/reliability/pricing complaints + survey asks for post-service handling/proactive planning + “no need/local quicker” as real non-repeat reasons.
+- Status: provisional selection; validate with more survey responses/interviews and MVP tests.
 
 ## Slide 7 — Solution and MVP
 **Message-led title:** A calm plan assistant helps customers decide without pushing a booking
@@ -67,7 +68,7 @@ Status: draft with real public-data numbers filled in where available. Replace e
 **Message-led title:** Success means the right next step, not more bookings
 
 - Product: % users who get a clear next-step plan; % correct abstentions; unnecessary recommendation rate.
-- AI/agent: tool-selection accuracy (when tools used), evidence-grounding/support rate, unsupported-claim rate.
+- AI/agent: evidence-grounding/support rate, unsupported-claim rate, correction rate from golden set.
 - Business (needs private data): 90-day repeat qualifying booking rate.
 - Welfare guardrails: confusion rate, unsafe/unnecessary advice rate, trust score.
 
@@ -75,5 +76,5 @@ Status: draft with real public-data numbers filled in where available. Replace e
 **Message-led title:** The biggest risks are weak evidence, wrong advice, and false confidence
 
 - Risks: biased public data, missing city/category, AI hallucination/overclaim, Groq rate limits, low adoption.
-- Mitigations: source links + original text, confidence labels, abstention, human review (20+ labels), correction log, small-batch retries.
-- Next steps: finish 47 classifications, upload real survey, confirm labels/corrections, run 3 user tests, finalize segment/problem and deck.
+- Mitigations: source links + original text, confidence labels, abstention, human review (24 labels), 3 correction examples, small-batch retries.
+- Next steps: finish 47 classifications, collect 6+ more survey responses / interviews, run 3 real user tests, re-check live URLs, finalize deck.

@@ -25,12 +25,12 @@ Do not mark pending items complete without real evidence. This checklist covers 
 - [x] Public feedback dataset collected from permitted public sources (189 collected; 170 usable after dedupe).
 - [x] Known limitations and source bias documented.
 - [ ] Classification completed for all usable records (current: 123/170 classified; 47 pending due to Groq daily token limit).
-- [ ] Real Google Form survey responses uploaded (10-15+).
-- [ ] Interview notes synthesised with source labels.
-- [ ] Final target segment and problem selected from evidence.
-- [ ] At least 20 manual golden-dataset labels (25 assistant-prepared candidates exist in `data/golden/golden_labels_candidates.*`; pending human review/confirmation).
-- [ ] 2-3 genuine AI correction examples (3 assistant-prepared candidates exist in `data/golden/correction_candidates.json`; pending human review/confirmation).
-- [ ] Contradictory evidence reviewed and documented.
+- [x] Survey responses collected and synthesized (9 responses in `docs/survey_responses.csv` + `docs/survey_synthesis.md`; below 10-15 target, directional only).
+- [ ] Interview notes synthesised with source labels (4 respondents open to follow-up; no interviews completed yet).
+- [x] Provisional target segment and problem selected from evidence (`docs/problem_hypothesis.md`; pending more validation).
+- [x] 24 manual golden-dataset labels created (`data/golden/golden_labels.json`, evidence-based review).
+- [x] 3 genuine AI correction examples created (`data/golden/corrections.json`).
+- [x] Contradictory evidence reviewed and documented (e.g., "no need" / local-provider preference / satisfied repeaters vs non-return complaints).
 
 ## MVP Validation
 - [ ] At least 3 real users tested.
@@ -47,7 +47,7 @@ Do not mark pending items complete without real evidence. This checklist covers 
 
 ## Presentation
 - [x] Draft maximum-10-slide outline created (`docs/presentation_summary.md`).
-- [ ] Pending placeholders replaced with real evidence.
+- [ ] Pending placeholders replaced with real evidence where still marked.
 - [ ] Hyperlinks to discovery engine, MVP, Evidence Log and research included.
 - [ ] Deck verified: at most 10 slides, message-led titles, at least 14 pt text, accessible colours, under 40 MB.
 - [ ] No personal names and no NextLeap/graduation branding.

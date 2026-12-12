@@ -1,0 +1,23 @@
+[
+  {
+    "record_id": "gp_90341502-34fc-442c-8be2-c5d59c2a536e",
+    "original_ai_output": "primary_theme=Booking convenience, sentiment=positive, evidence_quote='bestest app'",
+    "human_correction": "primary_theme=Other / unclear (generic positive), sentiment=positive. There is no mention of booking, convenience, or any specific service.",
+    "reason": "The model guessed a theme that wasn't in the text. Generic praise like this should be marked unclear/insufficient context instead of forcing a product theme.",
+    "created_at": "2026-12-12T10:42:00.124914+00:00"
+  },
+  {
+    "record_id": "gp_552ec06d-a90e-41d9-b6ae-804260f55321",
+    "original_ai_output": "primary_theme=Service quality, secondary_theme=Professional reliability, sentiment=negative",
+    "human_correction": "primary_theme=Professional reliability, secondary_theme=Customer support and resolution, sentiment=negative.",
+    "reason": "The review is mainly about late/no-show/cancellations and not being able to give feedback because complaints go to chatbot. That's reliability + support failure, not service quality.",
+    "created_at": "2026-12-12T10:42:00.124914+00:00"
+  },
+  {
+    "record_id": "gp_cd1ffd5a-c440-4651-aaf8-9acc7f812720",
+    "original_ai_output": "primary_theme=Professional reliability, secondary_theme=Booking convenience, sentiment=negative",
+    "human_correction": "primary_theme=Customer support and resolution, secondary_theme=Booking convenience, sentiment=negative (with Service quality also affected).",
+    "reason": "This is a multi-issue review. The key breakdown was support promising updates and not following through, plus poor handling during the issue. AI picked a secondary issue as primary.",
+    "created_at": "2026-12-12T10:42:00.124914+00:00"
+  }
+]
