@@ -1,13 +1,14 @@
-# Submission Checklist
+﻿# Submission Checklist
 
-Status date: 2026-12-05
+Status date: 2026-12-12
 
 Do not mark pending items complete without real evidence. This checklist covers deliverables and public accessibility.
 
 ## Deployed Applications
 - [x] Discovery engine deployed publicly on Streamlit Community Cloud.
 - [x] Customer-facing MVP deployed separately on Streamlit Community Cloud.
-- [ ] Public URLs added to the final submission document.
+- [x] Public URLs added to README.
+- [ ] Public URLs added to the final submission document/deck.
 - [x] Discovery engine and MVP are separate apps.
 - [x] MVP is not a generic chatbot; it produces a structured plan and abstains when context is insufficient.
 
@@ -21,13 +22,14 @@ Do not mark pending items complete without real evidence. This checklist covers 
 - [x] Delivery Workspace with MVP user-testing template, success metrics, risk register, presentation outline and this checklist.
 
 ## Research Evidence
-- [x] Public feedback dataset collected from permitted public sources.
+- [x] Public feedback dataset collected from permitted public sources (189 collected; 170 usable after dedupe).
 - [x] Known limitations and source bias documented.
-- [ ] Real Google Form survey responses uploaded (10–15+).
+- [ ] Classification completed for all usable records (current: 123/170 classified; 47 pending due to Groq daily token limit).
+- [ ] Real Google Form survey responses uploaded (10-15+).
 - [ ] Interview notes synthesised with source labels.
 - [ ] Final target segment and problem selected from evidence.
-- [ ] At least 20 manual golden-dataset labels.
-- [ ] 2–3 genuine AI correction examples.
+- [ ] At least 20 manual golden-dataset labels (25 assistant-prepared candidates exist in `data/golden/golden_labels_candidates.*`; pending human review/confirmation).
+- [ ] 2-3 genuine AI correction examples (3 assistant-prepared candidates exist in `data/golden/correction_candidates.json`; pending human review/confirmation).
 - [ ] Contradictory evidence reviewed and documented.
 
 ## MVP Validation

@@ -1,0 +1,32 @@
+[
+  {
+    "record_id": "gp_90341502-34fc-442c-8be2-c5d59c2a536e",
+    "source_platform": "Google Play",
+    "original_text": "bestest app",
+    "original_ai_output": "primary_theme=Booking convenience; sentiment=positive; evidence_quote='bestest app'",
+    "suggested_human_correction": "primary_theme=Other / unclear (or General positive); sentiment=positive. The text contains no evidence about booking convenience.",
+    "reason": "AI over-interpreted a generic praise phrase as a booking-convenience signal. This shows the need for an 'insufficient evidence / generic praise' guardrail.",
+    "status": "assistant_candidate_pending_human_review",
+    "created_at": "2026-12-12T00:00:00Z"
+  },
+  {
+    "record_id": "gp_552ec06d-a90e-41d9-b6ae-804260f55321",
+    "source_platform": "Google Play",
+    "original_text": "Regular late service, cancellations and no option to give negative feedback. If the professional doesn't show up, the appointment gets cancelled and you'll get no option to leave any feedback. Any complaints will also go to a chatbot and leave you frustrated.",
+    "original_ai_output": "primary_theme=Service quality; secondary_theme=Professional reliability; sentiment=negative; pain_point includes late service/cancellations/no feedback/chatbot",
+    "suggested_human_correction": "primary_theme=Professional reliability (or Scheduling and availability); secondary_theme=Customer support and resolution. Service quality is not the main issue; the core problems are reliability/cancellations and inability to give feedback/get human support.",
+    "reason": "AI collapsed multiple operational failures into 'Service quality'. The record is a good example of multi-theme feedback where primary theme selection changes the business interpretation.",
+    "status": "assistant_candidate_pending_human_review",
+    "created_at": "2026-12-12T00:00:00Z"
+  },
+  {
+    "record_id": "gp_cd1ffd5a-c440-4651-aaf8-9acc7f812720",
+    "source_platform": "Google Play",
+    "original_text": "Very disappointing experience. I have a cleaning subscription five days a week. The app does not allow bulk booking updates... Support promised to update all my bookings individually but failed to complete them... unfamiliar professional arrived... cleaning was also incomplete.",
+    "original_ai_output": "primary_theme=Professional reliability; secondary_theme=Booking convenience; sentiment=negative",
+    "suggested_human_correction": "primary_theme=Customer support and resolution (or Booking convenience); secondary_theme=Service quality. The central failure is support/process breakdown around recurring-booking management; reliability/quality issues are also present.",
+    "reason": "AI picked a real but secondary issue as primary. This shows why human review is needed for multi-issue records and why evidence-log review matters before insights are used.",
+    "status": "assistant_candidate_pending_human_review",
+    "created_at": "2026-12-12T00:00:00Z"
+  }
+]

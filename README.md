@@ -2,6 +2,12 @@
 
 An evidence-led research and product workspace for understanding why customers do or do not complete another home-service booking within 90 days, and for prototyping a customer-facing AI-native MVP based on validated findings.
 
+## Live apps
+- Discovery engine: https://home-service-intelligence-uudbkzwapptfkrahfbtvvps.streamlit.app/
+- Customer-facing MVP: https://home-service-intelligence-ehmdyfrmbwncutuyougjeb.streamlit.app/
+
+Both apps are prototypes. Research outputs require validation; the MVP does not book services or access private data.
+
 This repository contains two connected but distinct products:
 
 1. **AI-powered Customer Discovery Engine** (`app/streamlit_app.py`) — ingests public customer feedback, cleans/classifies it, supports semantic search, and generates evidence-backed insights.

@@ -1,93 +1,79 @@
-# Presentation Summary (Maximum 10 Slides)
+﻿# Presentation Summary (Maximum 10 Slides)
 
-Status: draft outline. Replace every `[pending]` item with real evidence before presenting. Do not invent findings, quotes, testimonials, usage numbers or test results.
+Status: draft with real public-data numbers filled in where available. Replace every `[pending]` item with real evidence before presenting. Do not invent findings, quotes, testimonials, usage numbers, or test results.
 
 ## Slide 1 — Title
-**Message-led title:** Evidence-led home-care retention hypothesis
+**Message-led title:** Public customer signals can guide a safer home-care next-step experience
 
-- One-line scope: public-feedback discovery + a separate customer-facing plan assistant prototype.
-- Links: discovery engine, customer-facing MVP, Evidence Log export.
+- Scope: a public-feedback discovery engine + a separate customer-facing home-care plan assistant MVP.
+- Discovery app: https://home-service-intelligence-uudbkzwapptfkrahfbtvvps.streamlit.app/
+- MVP: https://home-service-intelligence-ehmdyfrmbwncutuyougjeb.streamlit.app/
 - No personal names in the deck.
 
 ## Slide 2 — Business metric decomposition
-**Message-led title:** The outcome is a second qualifying booking within 90 days, not app engagement
+**Message-led title:** The real outcome is a second qualifying booking within 90 days
 
-- North Star: percentage of customers completing another qualifying service booking within 90 days of an anchor booking.
-- Anchor and repeat rules: exclude redos, warranty, refunds and InstaHelp from the core anchor definition.
-- Leading indicator: customer identifies a next home-care need and considers the platform.
-- Guardrails: unnecessary recommendation rate, unsupported recommendation rate, user trust.
+- North Star: % of customers completing another qualifying service booking within 90 days of an anchor booking.
+- Leading indicator: after an anchor service, the customer identifies a real next need and feels confident about the next step.
+- Product outcome: useful next-step plan completed; no unnecessary recommendation.
+- Guardrails: unsupported recommendation rate, unnecessary recommendation rate, trust/confusion, privacy.
 
 ## Slide 3 — AI Discovery Engine
-**Message-led title:** The engine converts public feedback into traceable evidence, not opinions
+**Message-led title:** The engine turns messy public feedback into traceable evidence
 
-- Pipeline: ingest → clean/dedupe → classify → embed/search → evidence-backed insights → evidence log.
-- Every record keeps its original text and public source URL.
-- AI output is labelled as a hypothesis and requires human validation.
-- Abstains when evidence is insufficient.
+- Pipeline: ingest → clean/dedupe → AI classify → embed/search → insights → evidence log/export.
+- Public dataset (current): 189 collected, 170 usable after dedupe; 123/170 classified so far (47 pending Groq daily token-limit reset).
+- Every record keeps original text and source URL; AI output is hypothesis, not truth.
 
-## Slide 4 — Discovery findings
-**Message-led title:** Public evidence points to recurring trust, reliability and support-resolution frictions
+## Slide 4 — Discovery findings (public evidence)
+**Message-led title:** Public complaints cluster around service quality, pricing, reliability, and support gaps
 
-- Use actual counts and source links from the AI Evidence Log.
-- Show the source mix and its limitations.
-- Do not generalize from public complainants to all customers.
-- Separate observed evidence from AI-generated patterns.
+- Top themes (current classified set, n=123): Service quality 60, Pricing transparency 16, Professional reliability 12, Customer support and resolution 12, Scheduling/availability 6.
+- Signals seen in public text: cancellations/no-shows, extra/unclear charges, hard-to-reach support/chatbot loops, refund/slot issues, some explicit “won’t return/uninstall” statements (small count).
+- Limitation: app-store/public reviews are biased toward vocal users; no private retention data; city/category mostly missing.
 
 ## Slide 5 — User research
-**Message-led title:** Primary research must confirm which friction changes repeat behaviour
+**Message-led title:** Primary research needs to confirm the real “what next?” moment
 
-- Insert real survey and interview findings after collection.
-- Report sample size, recruitment method and exact questions asked.
-- State contradictory evidence, not only supportive quotes.
-- `[pending: real survey/interview synthesis]`
+- `[pending]` Real Google Form survey results (10–15+ responses).
+- `[pending]` Interview notes/synthesis.
+- Report sample size, method, exact questions, and contradictory evidence.
+- Do not include synthetic responses as real research.
 
-## Slide 6 — Target segment and problem
-**Message-led title:** Start with a narrow, evidence-backed segment and one decision moment
+## Slide 6 — Target segment and problem (provisional)
+**Message-led title:** After a service issue, customers need a clear and trustworthy next step
 
-- Target segment: `[pending final selection from evidence]`
-- Customer scenario and journey moment: `[pending]`
-- Problem statement: `[pending]`
-- Root-cause hypothesis and assumptions requiring validation: `[pending]`
+- Provisional segment: urban households who had a home service and faced an unresolved issue or uncertainty afterward.
+- Provisional problem: people don’t know whether to wait, self-check, escalate, or book again — and support friction makes this worse.
+- Evidence basis: support/resolution, reliability, pricing, and cancellation complaints in public data; explicit/inferred non-return signals are present but small.
+- `[pending]` Final segment/problem selection after survey + interviews.
 
 ## Slide 7 — Solution and MVP
-**Message-led title:** A non-promotional plan assistant helps customers decide the next home-care step
+**Message-led title:** A calm plan assistant helps customers decide without pushing a booking
 
-- Collects minimal context and produces a structured plan/checklist.
-- Explains why each step is suggested and flags what needs validation.
-- Abstains or asks clarifying questions when context is insufficient.
-- Does not book, transact, contact professionals or use private account data.
-- No discounts, coupons, memberships or pricing interventions.
+- MVP: Home Care Plan Assistant (separate app).
+- Input: last service, issue/context, preference.
+- Output: simple next-step plan, why it matters, safety note, “no service needed now” when appropriate, clarifying question/abstention when unsure.
+- No booking, no payments, no contacting professionals, no private UC data, no promotions/pricing tricks.
 
 ## Slide 8 — MVP testing
-**Message-led title:** Testing must show usefulness, trust and no unnecessary recommendations
+**Message-led title:** Real user tests should prove usefulness, clarity, and restraint
 
-- Test with at least 3 real users using the exported template.
-- Capture task completion, observed friction, usefulness, trust and unnecessary recommendations.
-- Report actual observations and changes made; do not invent success rates.
-- `[pending: real user-test results]`
+- `[pending]` 3 real user tests (use Delivery Workspace template).
+- Measure: task completion, usefulness, trust, confusion, unnecessary recommendation, would-use-again.
+- Record actual observations and iterations; no fabricated results.
 
 ## Slide 9 — Success metrics
-**Message-led title:** Measure task completion and correct abstention alongside welfare guardrails
+**Message-led title:** Success means the right next step, not more bookings
 
-- Business outcome: 90-day repeat booking rate (private data; not measurable from public feedback).
-- AI-agent metrics: tool-selection accuracy, task completion, correct abstention.
-- Guardrails: unsupported recommendation rate, user-judged unnecessary recommendation rate, trust.
-- Include definitions, data source, measurement frequency and limitations.
+- Product: % users who get a clear next-step plan; % correct abstentions; unnecessary recommendation rate.
+- AI/agent: tool-selection accuracy (when tools used), evidence-grounding/support rate, unsupported-claim rate.
+- Business (needs private data): 90-day repeat qualifying booking rate.
+- Welfare guardrails: confusion rate, unsafe/unnecessary advice rate, trust score.
 
-## Slide 10 — Risks, mitigations and limitations
-**Message-led title:** Evidence gaps and provider/rate-limit risks are explicit, monitored and bounded
+## Slide 10 — Risks, mitigations, and next steps
+**Message-led title:** The biggest risks are weak evidence, wrong advice, and false confidence
 
-- Sampling bias: vocal users, platform mix, silent non-returners.
-- AI risks: hallucinated insight/quote, wrong tool choice, unnecessary recommendation.
-- Operational risks: provider rate limits, model availability, low adoption.
-- Privacy: no private UC data, no account access, no bookings.
-- Mitigations: evidence grounding, citation validation, abstention, small-batch retries, manual audit.
-
-## Final Deck Requirements
-- Maximum 10 slides including the title slide.
-- Message-led titles, readable text (at least 14 pt in PowerPoint).
-- Accessible colours and clear charts.
-- Hyperlinks to the discovery engine, MVP, Evidence Log and supporting research.
-- Under 40 MB.
-- No personal names, no NextLeap/graduation branding.
-- Placeholders must be replaced with real evidence or explicitly marked pending.
+- Risks: biased public data, missing city/category, AI hallucination/overclaim, Groq rate limits, low adoption.
+- Mitigations: source links + original text, confidence labels, abstention, human review (20+ labels), correction log, small-batch retries.
+- Next steps: finish 47 classifications, upload real survey, confirm labels/corrections, run 3 user tests, finalize segment/problem and deck.
