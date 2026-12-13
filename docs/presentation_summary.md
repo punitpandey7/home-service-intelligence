@@ -47,6 +47,7 @@ Status: **final revised 10-slide deck** at `docs/NL_UrbanCompany.pdf`. Public da
 - Survey: 9 responses (8 used UC in the last 6 months), 2026-11-24 to 2026-12-09. Small/directional sample.
 - 90-day repeat: Yes 3, No 4, Not sure 2. After service: booked UC again 3, used local provider 2, no need 2, managed myself 1, postponed 1.
 - Reasons: convenience/good service for repeats; “no need”, “local person quicker for small repairs”, and price/quality concerns for non-repeat.
+- Genuine anonymised quotes: “The salon booking went really well, so I booked it again. For small repairs the local person is quicker.” and “Only tried it the first time out of necessity. Might use again in the future but we already have househelp.”
 - Asked for: proactive service calendar, easy rebooking of the same trusted professional + quick slots, post-service handling.
 - Limitation: only 9 responses; no interviews completed yet.
 

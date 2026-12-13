@@ -154,6 +154,21 @@ def build_deck_html(records: list[dict[str, Any]], golden: list[dict[str, Any]],
     local_provider = int(q6.str.lower().str.contains("local provider").sum())
     no_need = int(q6.str.lower().str.contains("no additional service").sum())
 
+    # Genuine, anonymised survey responses. These are survey quotes, not interviews.
+    survey_quotes = [
+        (str(survey.iloc[2, 8]), "Survey respondent · Salon · 2–3 bookings"),
+        (str(survey.iloc[4, 8]), "Survey respondent · Cleaning · 1 booking"),
+        (str(survey.iloc[2, 11]), "What would help · Survey respondent"),
+    ]
+    survey_quote_html = '<div class="quote-row">'
+    for text, meta in survey_quotes:
+        survey_quote_html += f"""
+        <div class="quote">
+          <div class="quote-text">&ldquo;{esc(text)}&rdquo;</div>
+          <div class="quote-meta">{esc(meta)}</div>
+        </div>"""
+    survey_quote_html += "</div>"
+
     examples = pick_examples(records, 3, prefer_negative=True)
     quote_html = ""
     for ex in examples[:3]:
@@ -246,19 +261,8 @@ def build_deck_html(records: list[dict[str, Any]], golden: list[dict[str, Any]],
     <div class="stat"><div class="stat-num">{repeat_no}</div><div class="stat-lab">did not repeat<br><span>+ {repeat_not_sure} not sure</span></div></div>
     <div class="stat"><div class="stat-num">{local_provider + no_need}</div><div class="stat-lab">local provider or<br><span>no need</span></div></div>
   </div>
-  <div class="two-col wide">
-    <div>
-      <h3>What brings people back</h3>
-      <p>Convenience, professional expertise and a good first experience. One respondent booked the same salon service again because it “went really well”.</p>
-      <h3>What gets in the way</h3>
-      <p>“No need right now”, a local person being quicker for small repairs, and uncertainty about price or the next step. One person postponed a follow-up booking.</p>
-    </div>
-    <div class="ask-box">
-      <div class="metric-label">What they asked for</div>
-      <ul class="tight"><li>A proactive service calendar.</li><li>Easy rebooking of the same trusted professional, with quick slots for small jobs.</li><li>Better post-service handling.</li></ul>
-      <div class="callout small">Directional only: {survey_n} responses, no interviews completed. Do not generalise to all customers.</div>
-    </div>
-  </div>
+  {survey_quote_html}
+  <div class="callout small"><strong>Also asked for:</strong> a proactive service calendar and better post-service handling. <strong>Directional only:</strong> {survey_n} responses, no interviews completed. Do not generalise to all customers. <a href="{SURVEY_URL}">Survey synthesis</a>.</div>
 </section>
 
 <section class="slide">

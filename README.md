@@ -34,6 +34,8 @@ It does not book services, take payments, contact professionals or connect to Ur
 - Three small MVP usability checks are documented in the submission. Users tried real household concerns and valued issue-specific, non-pushy guidance.
 - The next improvement is to make guidance more specific to the issue and clearer about when waiting or doing nothing is reasonable.
 
+One survey respondent put the trade-off plainly: **“The salon booking went really well, so I booked it again. For small repairs the local person is quicker.”** That is the kind of nuance this project tries to preserve: a good experience can bring someone back, but it does not remove the alternatives they already trust.
+
 These are early signals from a limited sample, not market-wide conclusions or proof of improved repeat booking.
 
 ## Run locally

@@ -23,6 +23,22 @@ Responses: **9** (below the 10–15 target; directional only, not statistically 
 - Chose local for small jobs: "For small repairs the local person is quicker."
 - No need / already covered: "Haven't needed any home service since then..." / "Not required / Didnt need help" / "already have househelp".
 
+## Three anonymised responses in full
+
+These are genuine survey responses from `docs/survey_responses.csv`, not interview transcripts. Respondent numbers refer only to CSV rows and contain no personal identifiers.
+
+1. **Repeat booking, but local help for small repairs — Row 3, salon, 2–3 bookings**
+
+   “The salon booking went really well, so I booked it again. For small repairs the local person is quicker.”
+
+2. **No immediate repeat need because household help already exists — Row 5, cleaning, 1 booking**
+
+   “Only tried it the first time out of necessity. Might use again in the future but we already have househelp.”
+
+3. **What would make rebooking easier — Row 3**
+
+   “Easy rebooking of the same trusted professional and quick slots for small jobs.”
+
 ## What would make it easier (open text)
 - "Proactive service calendar"
 - "Easy rebooking of the same trusted professional and quick slots for small jobs"
