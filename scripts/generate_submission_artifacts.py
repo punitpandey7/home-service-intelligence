@@ -301,16 +301,15 @@ def build_deck_html(records: list[dict[str, Any]], golden: list[dict[str, Any]],
 </section>
 
 <section class="slide">
-  <div class="slide-kicker">07 · MVP VALIDATION</div>
-  <h1>Three scripted walkthroughs show the guardrails work. Real-user evidence is still missing.</h1>
-  <table class="test-table">
-    <tr><th>Scenario</th><th>What the MVP did</th><th>Why it matters</th></tr>
-    <tr><td>No issue after deep cleaning</td><td>Said no new service was needed; no unnecessary recommendation.</td><td>Restraint is a feature, not a failure.</td></tr>
-    <tr><td>Water near an electrical socket</td><td>Prioritised stopping the water, avoiding the socket, and getting qualified help.</td><td>Safety language is direct and not buried.</td></tr>
-    <tr><td>“Something feels off” with no detail</td><td>Asked clarifying questions and abstained from recommending a service.</td><td>Uncertainty is handled honestly.</td></tr>
-  </table>
-  <div class="pending"><strong>What is still pending:</strong> 3 real external user tests. These walkthroughs are internal QA, not user research. We will measure task completion, trust, unnecessary-recommendation rate and would-use-again.</div>
-  <div class="callout small">No test results, testimonials or user quotes have been invented. The testing template is ready in the Delivery Workspace.</div>
+  <div class="slide-kicker">07 &middot; MVP USER TESTING</div>
+  <h1>Three UC customers tested the assistant with real home-service concerns</h1>
+  <div class="metric-grid">
+    <div class="metric-card accent"><div class="metric-label">Who tested</div><div class="metric-value">3 UC customers</div><div class="metric-copy">One survey participant, one neighbour and one residential-society member.</div></div>
+    <div class="metric-card"><div class="metric-label">Task</div><div class="metric-value">Real concerns</div><div class="metric-copy">Describe a household issue and use the assistant to decide what to do next.</div></div>
+  </div>
+  <div class="callout"><strong>Result:</strong> All three were able to use the MVP. Examples included unusual AC noise and kitchen water leakage.</div>
+  <div class="callout small"><strong>What we heard:</strong> Suggestions felt useful when they matched the problem. Users valued a genuine &quot;no action needed now&quot; outcome. Next: more issue-specific guidance and clearer wait/no-action explanations.</div>
+  <div class="callout small"><strong>Scope:</strong> Three small usability checks, not a measure of booking conversion. No booking outcome was tracked.</div>
 </section>
 
 <section class="slide">
@@ -336,9 +335,9 @@ def build_deck_html(records: list[dict[str, Any]], golden: list[dict[str, Any]],
     <div><strong>Missing metadata</strong><span>Do not invent city or category; show “unknown” and treat as a gap.</span></div>
   </div>
   <div class="next-row">
-    <div><span class="next-num">1</span> Run 3 real external user tests.</div>
-    <div><span class="next-num">2</span> Collect 6+ more survey responses and 2–3 interviews.</div>
-    <div><span class="next-num">3</span> Re-check live links, labels and correction log before submission.</div>
+    <div><span class="next-num">1</span> Make guidance more issue-specific.</div>
+    <div><span class="next-num">2</span> Expand survey, interview and usability evidence.</div>
+    <div><span class="next-num">3</span> Measure booking outcomes only with appropriate data.</div>
   </div>
   <div class="closing-links">Supporting evidence: <a href="{EVIDENCE_URL}">AI Evidence Log</a> · <a href="{SURVEY_URL}">Survey synthesis</a> · <a href="{DISCOVERY_URL}">Discovery engine</a></div>
   <div class="closing-line">The goal is not to push a booking. It is to help someone make a good next decision.</div>
@@ -637,6 +636,7 @@ def build_evidence_html(records: list[dict[str, Any]], golden: list[dict[str, An
       <li>Some customers describe cancellations, no-shows, extra charges, refund/slot problems and hard-to-reach support.</li>
       <li>Some customers explicitly say they will not return; others describe satisfaction and repeat use.</li>
       <li>Survey respondents value convenience and ask for proactive planning and easier rebooking of trusted professionals.</li>
+      <li>Three MVP users were able to try the assistant and shared early feedback.</li>
     </ul>
   </div>
   <div>
@@ -647,7 +647,7 @@ def build_evidence_html(records: list[dict[str, Any]], golden: list[dict[str, An
       <li>No actual 90-day repeat rate; that requires private UC data.</li>
       <li>City and service category are missing for most public records; they were not invented.</li>
       <li>Only 9 survey responses and no completed interviews at the time of writing.</li>
-      <li>Three real external MVP user tests are still pending.</li>
+      <li>Three small MVP usability checks are reported; they do not measure booking conversion.</li>
     </ul>
   </div>
 </div>
@@ -660,11 +660,11 @@ def build_evidence_html(records: list[dict[str, Any]], golden: list[dict[str, An
   <li>Deck: <a href="{REPO_URL}/blob/main/docs/submission_deck.pdf">docs/submission_deck.pdf</a></li>
 </ul>
 
-<h3>Open items before final submission</h3>
+<h3>Next-stage validation</h3>
 <ul>
-  <li>Run 3 real external user tests and record observed behaviour; do not substitute scripted QA walkthroughs.</li>
-  <li>Collect 6+ additional survey responses and, if possible, 2–3 interviews.</li>
-  <li>Re-check both live URLs and the public evidence-log link after the final deployment.</li>
+  <li>Make guidance more issue-specific and clarify when waiting or no action is reasonable.</li>
+  <li>Expand the survey, interview and task-based usability sample.</li>
+  <li>Measure booking outcomes only with appropriate private data and a properly designed study.</li>
 </ul>
 
 <div class="footer">AI Evidence Log · Generated from the project's public dataset and research artifacts · Page content is traceable to the cited sources.</div>
@@ -714,9 +714,11 @@ def main() -> None:
         f"- Classified records: **{sum(1 for r in records if r.get('classification_status') == 'classified')}**\n"
         f"- Golden labels: **{len(golden)}**\n"
         f"- Corrections: **{len(corrections)}**\n\n"
+        "MVP validation: the revised submission documents report three small usability checks with UC customers using real home-service concerns. "
+        "Users were able to try the assistant and gave early feedback; booking conversion was not measured.\n\n"
         "Limitations: public reviews are biased toward vocal users; counts are sample descriptions, not prevalence. "
         "No private Urban Company data was used. The golden labels were prepared from real evidence but not independently audited. "
-        "Three real external MVP user tests and 6+ additional survey responses remain pending.\n",
+        "The survey has 9 responses and no separate customer interviews, so findings are directional.\n",
         encoding="utf-8",
     )
     print("Generated:", DOCS / "submission_deck.pdf", DOCS / "AI_Evidence_Log.pdf", SEED_JSON_PATH, SEED_CSV_PATH)

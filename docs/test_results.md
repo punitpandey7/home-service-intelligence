@@ -53,7 +53,18 @@ The MVP was forced into its deterministic rule-based fallback for repeatable tes
 
 All four cases produced a result without an uncaught exception. Browser checks also confirmed the feedback form saves a session-level row.
 
-**Important:** these are internal QA walkthroughs. They are **not** the 3 required external user tests. No user quotes, testimonials or task-completion statistics have been invented.
+**Important:** these are internal QA walkthroughs and remain separate from external validation. The revised submission deck and AI Evidence Log report three small usability checks with UC customers; those sessions provided early qualitative feedback, not booking-conversion evidence.
+
+## External MVP usability checks reported in the final submission
+
+The revised deck and AI Evidence Log supplied on 13 Dec 2026 report:
+
+- Three UC customers: one survey participant, one neighbour and one residential-society member.
+- Each described a real household concern and used the assistant to consider a next step.
+- Examples included unusual AC noise and kitchen water leakage; all three were able to use the MVP.
+- Feedback favoured issue-specific suggestions and a genuine “no action needed now” outcome.
+- Next improvement: more issue-specific guidance, clearer wait/no-action explanations, and customer control over booking.
+- Scope: three small usability checks only; no booking outcome or conversion impact was measured.
 
 ## Classification and evidence checks
 
@@ -86,7 +97,7 @@ Final committed seed:
 - The 24 golden labels were prepared by the project team and are not independently audited.
 - The committed batch seed contains the core discovery fields (theme, need, pain, sentiment, signal, quote). Optional fields such as motivation/expectation/behaviour/workaround are blank in batch output rather than inferred; the live single-record classifier supports them.
 - Survey sample is 9 responses and has no completed interviews.
-- Three real external MVP user tests remain pending.
+- Only three small external usability checks are reported; they provide early qualitative feedback, not booking-conversion or repeat-rate evidence.
 - Groq rate limits can interrupt live AI calls; the MVP has a rule-based fallback and the batch classifier checkpoints.
 - Streamlit Community Cloud storage is ephemeral; the seed reduces, but does not eliminate, deployment-state surprises.
 

@@ -47,7 +47,7 @@ A separate customer-facing prototype for the "what next?" moment after a home se
 - Golden labels: **24**, prepared from real public records with review notes.
 - Genuine AI corrections: **3**.
 - Survey responses: **9** (24 Nov - 9 Dec 2026). Small and directional, not representative.
-- Real external MVP user tests: **still pending**. Internal QA walkthroughs are documented separately and are not counted as user research.
+- External MVP validation: **three small usability checks with UC customers** are reported in the revised submission deck and evidence log. Users tried real home-service concerns and gave early feedback; booking conversion was not measured. Internal QA walkthroughs remain documented separately.
 
 The committed seed in `data/seed/records_classified.json` keeps the public demo populated even when Streamlit Community Cloud resets its ephemeral storage.
 
@@ -143,5 +143,5 @@ master.md             # implementation guide
 - City and service-category metadata is missing for many public records and is never invented.
 - Public feedback cannot measure an actual 90-day repeat rate.
 - The 24 golden labels are a lightweight internal review signal, not an independent audit or an accuracy study.
-- The survey has 9 responses; interviews and 3 real MVP user tests are still pending.
+- The survey has 9 responses and no separate customer interviews; findings are directional. The three MVP usability checks are early qualitative feedback, not evidence of improved repeat booking.
 - A production rollout would need private cohort data, support instrumentation and a proper experiment design.

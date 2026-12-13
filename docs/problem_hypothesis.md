@@ -1,6 +1,6 @@
 ﻿# Problem / Segment (Evidence-led, provisional final selection)
 
-Status: **Provisional final selection (pending more validation).**  
+Status: **Provisional final selection, supported by current evidence and subject to future validation.**  
 Selected from public evidence + 9 survey responses. Not statistically proven.
 
 ## Evidence used
@@ -64,9 +64,9 @@ After a home service, customers often do not have a clear, trustworthy next step
 - Does better post-service clarity reduce unnecessary booking attempts/support contacts?
 - Is the real barrier clarity, trust, price, or availability? The evidence does not isolate one cause.
 
-## Validation plan (still required)
+## Validation status and next-stage plan
 
-- Run 3 real MVP user tests with the template in Delivery Workspace; do not substitute internal QA.
-- Collect 6+ more survey responses (to reach 15+) and/or 2–3 short interviews.
-- Confirm/refine this problem with the new evidence.
-- Keep the selection provisional if the new evidence disagrees.
+- Three small MVP usability checks are documented in the revised submission deck and AI Evidence Log. Users tried real home-service concerns and gave early feedback; booking conversion was not measured.
+- The survey remains 9 responses with no separate customer interviews, so findings are directional.
+- Next-stage work: expand the task-based usability sample, collect more survey/interview evidence, and refine guidance based on observed issues.
+- Keep the segment/problem selection provisional if new evidence disagrees; do not infer repeat-booking impact without appropriate booking data.

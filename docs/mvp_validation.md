@@ -1,11 +1,11 @@
 # MVP Validation Notes
 
-Status: **internal QA walkthroughs completed; 3 real external user tests still pending.**
+Status: **internal QA completed; three small external usability checks are reported in the revised submission documents.** Booking conversion was not measured.
 
 This document is deliberately split into two parts:
 
 1. What was actually run and observed during the build (internal QA).
-2. The protocol for the real-user tests that still need to happen.
+2. The external usability checks reported in the final submission, plus a protocol for a larger future validation round.
 
 Do not present the internal QA as user research. The participants were not external customers, and no testimonials or quotes have been invented.
 
@@ -64,7 +64,20 @@ The purpose was to verify that the MVP behaves safely and coherently across the 
 
 The in-app feedback form saved a session-level feedback row (useful / unnecessary / trust / comments) and displayed it back. This is functional, but the data is ephemeral and is not a substitute for a moderated test.
 
-## Part 2 — Real-user test protocol (still pending)
+## Part 2 — External usability checks reported in the final submission
+
+The revised deck and AI Evidence Log supplied on 13 Dec 2026 report three small usability checks with UC customers:
+
+- **Participants:** one survey participant, one neighbour and one member of the residential society.
+- **Task:** each person described a real household concern and used the assistant to decide what to do next.
+- **Examples:** unusual AC noise and water leakage in the kitchen.
+- **Observed result:** all three were able to use the MVP.
+- **Feedback:** suggestions felt useful when they matched the issue; users also valued the ability to say that no service was needed.
+- **Next improvement:** make guidance more issue-specific, explain when waiting or taking no action is reasonable, and keep the booking decision with the customer.
+
+These were three small usability checks, not a measure of booking conversion. No booking outcome was tracked.
+
+## Part 3 — Protocol for a larger future validation round
 
 ### Who to recruit
 
@@ -105,13 +118,13 @@ Use `mvp_user_testing_template.csv` from the Delivery Workspace:
 - The app invents context or gives unsafe repair instructions.
 - The plan is generic enough that it could have been written without the user’s input.
 
-## What is still missing
+## What would strengthen the evidence
 
-- 3 real external test sessions and notes.
-- 6+ additional survey responses (the current sample is 9).
-- 2–3 short interviews with people who said they were open to follow-up.
-- A second iteration based on real observations, not assumptions.
+- A larger task-based usability sample with consistent session notes.
+- More survey responses and short customer interviews to improve generalisation.
+- A second iteration focused on issue-specific guidance and clearer wait/no-action explanations.
+- A properly designed booking-outcome study, only with appropriate private data and consent.
 
 ## Honest status
 
-The MVP is **functionally validated and safety-checked at the build level**. It is **not yet validated with real customers**. The submission should say that plainly rather than turning internal QA into a user-research claim.
+The MVP is **functionally validated and safety-checked at the build level**, and the final submission documents **three small external usability checks**. That is early qualitative evidence of usability and useful feedback. It is **not evidence of improved repeat booking or conversion**.

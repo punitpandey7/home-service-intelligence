@@ -24,7 +24,7 @@ If the submission form requires a Google Drive/Docs link for the evidence log, u
 - Public records: 189 collected, 170 usable, 170 classified.
 - Survey: 9 responses. Directional only.
 - Golden labels: 24; 3 corrections. Internally prepared, not independently audited.
-- MVP: internal QA passed; **3 real external user tests are still pending**.
+- MVP: internal QA passed, and the revised submission documents report **three small usability checks with UC customers**. Users tried real home-service concerns; booking conversion was not measured.
 - No private Urban Company data, bookings, transactions or customer contact used.
 
 ## Verification completed

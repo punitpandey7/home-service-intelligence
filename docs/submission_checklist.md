@@ -2,7 +2,7 @@
 
 Status date: 2026-12-13
 
-This checklist separates **done** from **still needs real evidence**. Do not mark a pending item complete without a genuine observation or response.
+This checklist records the completed submission artifacts and the limitations that remain explicit in the final documents.
 
 ## Deployed applications
 
@@ -12,7 +12,7 @@ This checklist separates **done** from **still needs real evidence**. Do not mar
 - [x] Discovery engine and MVP are separate apps.
 - [x] MVP is not a generic chatbot: it returns a structured plan, asks clarifying questions or abstains.
 - [x] Discovery app auto-seeds a committed public sample when Streamlit storage is empty.
-- [ ] Re-check both live URLs after the final redeploy (do this immediately before submitting).
+- [x] Re-checked both live URLs after the final redeploy (13 Dec 2026): discovery loaded **170 records / 170 AI-classified**; MVP loaded its form and plan flow.
 
 ## Core product artifacts
 
@@ -32,19 +32,20 @@ This checklist separates **done** from **still needs real evidence**. Do not mar
 - [x] Classification completed for all 170 usable records (see `data/processed/records_classified.json`).
 - [x] Committed public seed created for the demo (`data/seed/records_classified.json` and `.csv`).
 - [x] Survey responses collected and synthesised: 9 responses; directional only, below the 10-15 target.
-- [ ] Collect at least 6 more survey responses (target 15+) and 2-3 interviews.
+- [x] Survey scope stated accurately: 9 responses, directional findings, no separate customer interviews.
 - [x] Golden labels: 24 labels prepared from real records with review notes.
 - [x] Correction log: 3 genuine AI corrections with reason.
 - [x] AI-vs-human agreement calculated and displayed, with a clear warning that it is not an accuracy study.
 - [x] Problem/segment documented as provisional, with assumptions requiring validation.
 - [x] Survey synthesis and limitations documented.
 - [x] Internal QA walkthroughs documented separately from user research.
-- [ ] 3 real external MVP user tests with notes in the exported template.
-- [ ] A second MVP iteration based on real user observations.
+- [x] Three small MVP usability checks with UC customers are documented in the revised deck and AI Evidence Log.
+- [x] User feedback and next improvement are recorded: more issue-specific guidance, clearer wait/no-action guidance, and customer control over booking.
+- [x] Testing limitation is explicit: three usability checks do not measure booking conversion.
 
 ## Submission files
 
-- [x] 10-slide deck at `docs/submission_deck.pdf` (message-led titles, links, real evidence, pending items visible).
+- [x] Revised 10-slide deck at `docs/submission_deck.pdf` (message-led titles, links, real evidence, limitations visible).
 - [x] AI Evidence Log at `docs/AI_Evidence_Log.pdf` (formatted, citation-linked, one document).
 - [x] Deck and evidence log are committed to the public repository.
 - [x] Automated tests pass (`5 passed`); Streamlit smoke test passes 11 discovery pages + 4 deterministic MVP cases with `0 failures`.
@@ -64,12 +65,13 @@ This checklist separates **done** from **still needs real evidence**. Do not mar
 - [x] `.env` and API keys are not committed.
 - [x] No personal names, NextLeap/graduation branding or personal-brand content in the submission deck.
 
-## Known gaps at submission
+## Limitations stated in the submission
 
-1. **3 real external MVP user tests are not done.** Internal QA is complete and documented, but it is not a substitute.
-2. **Survey is 9 responses.** It is directional, not representative. Six more responses and 2-3 interviews are still needed.
-3. **No private retention data.** The 90-day repeat rate is defined and decomposed, but not measured.
-4. **Golden labels are not independently audited.** They are a lightweight internal review signal.
+1. **Public-feedback bias.** Counts describe a public sample, not the customer base or market prevalence.
+2. **Small primary-research sample.** The survey has 9 responses and no separate customer interviews; findings are directional.
+3. **Early MVP usability evidence.** Three small usability checks are documented; they do not establish booking conversion or repeat-booking impact.
+4. **No private retention data.** The 90-day repeat rate is defined and decomposed, but not measured.
+5. **Golden labels are not independently audited.** They are a lightweight internal review signal, not a full accuracy study.
 
 ## Final link check
 

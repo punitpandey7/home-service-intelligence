@@ -1,6 +1,6 @@
 ﻿# Presentation Summary (Maximum 10 Slides)
 
-Status: **final 10-slide deck generated** at `docs/submission_deck.pdf`. Public data + 9 survey responses are included. Pending items are the 3 real external MVP user tests and 6+ additional survey responses. Do not invent findings, quotes, testimonials, usage numbers or test results.
+Status: **final revised 10-slide deck** at `docs/submission_deck.pdf`. Public data, 9 survey responses and three small MVP usability checks are included. The documents distinguish observed evidence from limitations and do not claim booking-conversion impact.
 
 ## Slide 1 — Title
 
@@ -69,14 +69,16 @@ Status: **final 10-slide deck generated** at `docs/submission_deck.pdf`. Public 
 - Output: 2–4 next steps with reason/priority; safety note; “no new service needed now” when appropriate; clarifying questions/abstention when unsure.
 - No booking, no payments, no contacting professionals, no private UC data, no promotions/pricing tricks.
 
-## Slide 8 — MVP testing
+## Slide 8 — MVP user testing
 
-**Message-led title:** Three scripted walkthroughs show the guardrails work. Real-user evidence is still missing.
+**Message-led title:** Three UC customers tested the assistant with real home-service concerns.
 
-- Internal QA: no-issue/restraint path, safety escalation path, vague-input/abstention path.
-- Pending: **3 real external user tests** using the Delivery Workspace template.
-- Measure: task completion, usefulness, trust, confusion, unnecessary recommendation, would-use-again.
-- Record actual observations and iterations; no fabricated results.
+- Participants: one survey participant, one neighbour and one residential-society member.
+- Task: describe a real household concern and use the assistant to decide what to do next.
+- Result: all three were able to use the MVP; examples included unusual AC noise and kitchen water leakage.
+- Feedback: suggestions were useful when they matched the issue; users valued the ability to say that no service was needed.
+- Next improvement: make guidance more issue-specific, explain when waiting/no action is reasonable, and leave booking decisions with the customer.
+- Limit: three small usability checks; no booking conversion was measured.
 
 ## Slide 9 — Success metrics
 
@@ -94,5 +96,5 @@ Status: **final 10-slide deck generated** at `docs/submission_deck.pdf`. Public 
 
 - Risks: biased public sample, missing city/category, AI hallucination/overclaim, Groq rate limits, low adoption.
 - Mitigations: source links + original text, confidence labels, abstention, human review (24 labels), 3 correction examples, checkpointed batch classification.
-- Next steps: run 3 real user tests, collect 6+ more survey responses / 2–3 interviews, re-check live URLs and labels before submission.
+- Next steps: make guidance more issue-specific, expand the survey/interview sample, and evaluate booking outcomes only with appropriate private data and a larger study.
 - Closing line: “The goal is not to push a booking. It is to help someone make a good next decision.”

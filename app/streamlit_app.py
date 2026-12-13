@@ -818,7 +818,7 @@ def page_evidence_log(df: pd.DataFrame) -> None:
 - **Attribution bias:** complaints do not prove churn causation.
 - **No private retention data:** public feedback cannot provide actual 90-day repeat rates.
 - **Missing metadata:** city and service category are blank for many records and are not inferred.
-- **Validation gap:** the golden labels are a lightweight internal review, not an independent audit; real-user MVP tests are still pending.
+- **Validation limits:** the golden labels are a lightweight internal review, not an independent audit. Three small MVP usability checks are documented in the final submission; they provide early feedback, not booking-conversion evidence.
 """)
 
     st.subheader("Export AI Evidence Log")
@@ -970,15 +970,15 @@ def page_delivery_workspace(df: pd.DataFrame) -> None:
         {"slide": "2. Business metric decomposition", "message_led_title": "The outcome is a second qualifying booking within 90 days, not app engagement", "content_status": "Defined", "notes": "North Star, leading indicator, product outcome, guardrail."},
         {"slide": "3. AI Discovery Engine", "message_led_title": "From 189 public posts to traceable evidence in five moves", "content_status": "Built and seeded", "notes": "Ingest → clean → classify → embed/search → evidence-backed insights → evidence log."},
         {"slide": "4. Discovery findings", "message_led_title": "Public complaints cluster around service quality, price clarity, reliability and support", "content_status": "Final sample finding", "notes": "Use actual counts and source links from the Evidence Log; do not generalize to all customers."},
-        {"slide": "5. User research", "message_led_title": "Convenience drives use, but the next step after service is often unclear", "content_status": "Survey synthesized (9 responses)", "notes": "Use docs/survey_synthesis.md; small sample, directional only. Interviews still pending."},
-        {"slide": "6. Target segment and problem", "message_led_title": "After a service, customers need a clear next step — not a push to book", "content_status": "Provisional selection", "notes": "See docs/problem_hypothesis.md; validate with more responses and 3 MVP tests."},
+        {"slide": "5. User research", "message_led_title": "Convenience drives use, but the next step after service is often unclear", "content_status": "Survey synthesized (9 responses)", "notes": "Use docs/survey_synthesis.md; small sample, directional only. No separate customer interviews."},
+        {"slide": "6. Target segment and problem", "message_led_title": "After a service, customers need a clear next step - not a push to book", "content_status": "Provisional selection", "notes": "See docs/problem_hypothesis.md; three small usability checks are documented and a larger validation round would strengthen the selection."},
         {"slide": "7. Solution and MVP", "message_led_title": "A non-promotional plan assistant helps customers decide the next home-care step", "content_status": "Prototype built", "notes": "No booking/payments; abstains when context is insufficient; explains why."},
-        {"slide": "8. MVP testing", "message_led_title": "Three scripted walkthroughs show the guardrails work. Real-user evidence is still missing.", "content_status": "Internal QA done; 3 real tests pending", "notes": "Use the exported template; report observed behaviour and corrections, not invented results. Internal QA is not a substitute for user tests."},
+        {"slide": "8. MVP testing", "message_led_title": "Three UC customers tested the assistant with real home-service concerns", "content_status": "Three small usability checks documented", "notes": "Users tried real concerns and gave early feedback. No booking conversion was measured; next improvement is more issue-specific guidance."},
         {"slide": "9. Success metrics", "message_led_title": "Measure task completion and correct abstention alongside welfare guardrails", "content_status": "Defined", "notes": "Include tool-selection accuracy, unsupported recommendation rate, unnecessary recommendation rate."},
         {"slide": "10. Risks and limitations", "message_led_title": "Evidence gaps and provider/rate-limit risks are explicit, monitored and bounded", "content_status": "Defined", "notes": "Sampling bias, silent non-returners, AI hallucination, privacy, low adoption."},
     ])
     st.dataframe(slides, use_container_width=True, hide_index=True)
-    st.caption("The deck is generated in docs/submission_deck.pdf. Pending items are limited to the 3 real external user tests and 6+ additional survey responses; do not mark them complete without evidence.")
+    st.caption("The final revised deck is docs/submission_deck.pdf. It includes the three small MVP usability checks, the 9-response survey scope and the remaining limitations without claiming booking-conversion impact.")
 
     st.subheader("Submission Checklist")
     checklist = pd.DataFrame([
@@ -990,13 +990,13 @@ def page_delivery_workspace(df: pd.DataFrame) -> None:
         {"deliverable": "Survey responses", "requirement": "10-15+ real responses", "status": "Partial (9 responses; directional)", "location": "docs/survey_responses.csv + docs/survey_synthesis.md"},
         {"deliverable": "Golden dataset", "requirement": "At least 20 manual labels", "status": "Done (24 labels)", "location": "data/golden/golden_labels.json + AI Evidence Log"},
         {"deliverable": "Correction log", "requirement": "2-3 genuine corrections", "status": "Done (3 corrections)", "location": "data/golden/corrections.json + AI Evidence Log"},
-        {"deliverable": "MVP user testing", "requirement": "At least 3 real users, no fabricated results", "status": "Internal QA done; 3 real tests pending", "location": "docs/mvp_validation.md + Delivery Workspace template"},
+        {"deliverable": "MVP user testing", "requirement": "At least 3 real users, no fabricated results", "status": "Done (3 small usability checks; no conversion claim)", "location": "Revised deck + AI Evidence Log + docs/mvp_validation.md"},
         {"deliverable": "Presentation summary", "requirement": "Maximum 10 slides with message-led titles", "status": "Final 10-slide PDF generated", "location": "docs/submission_deck.pdf"},
         {"deliverable": "Secrets hygiene", "requirement": ".env and keys not committed", "status": "Confirmed", "location": "Git tracked files"},
         {"deliverable": "No private UC data", "requirement": "No account access, bookings or private analytics", "status": "Confirmed by design", "location": "Both apps"},
     ])
     st.dataframe(checklist, use_container_width=True, hide_index=True)
-    st.caption("Status reflects the artifacts generated on 13 Dec 2026. Pending items stay pending until real evidence exists.")
+    st.caption("Status reflects the final revised artifacts on 13 Dec 2026. Limitations remain explicit; no booking-conversion impact is claimed.")
 
 def main() -> None:
     _init_state()
