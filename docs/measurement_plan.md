@@ -1,6 +1,6 @@
 # Measurement Plan
 
-Status: final draft for submission. These are proposed definitions and targets, not measured business results. The 90-day repeat metric cannot be calculated from public data or this MVP.
+Status: final for submission. These are proposed definitions and targets, not measured business results. The 90-day repeat metric cannot be calculated from public data or this MVP.
 
 ## 1. What we are trying to change
 
@@ -16,6 +16,7 @@ The business outcome is a second **qualifying** booking within 90 days. The cust
 | Leading indicator | Next-step confidence | % of surveyed customers who say they know what to do next after a service (clear / somewhat clear / not clear) | Post-service survey | Monthly | Needs instrumentation |
 | Product outcome | Useful plan rate | % of MVP sessions where the user marks the plan “Yes, useful” or completes the core task without help | MVP feedback + test sessions | Per test / weekly | Measurable in tests |
 | Product outcome | Correct abstention rate | % of insufficient-context cases where the assistant asks a clarifying question or declines to recommend a service | Curated evaluation set | Per release | Measurable |
+| AI/agent behaviour | Correct path/tool selection | % of evaluation scenarios where the assistant chooses the appropriate path: safety escalation, clarifying questions, no action, or an optional next step | Curated scenario set + manual review | Per release | Measurable |
 | AI quality | Theme agreement | Agreement between AI primary theme and the reviewed golden label | 24-label golden set | Per model/prompt change | Measured as a lightweight signal |
 | AI quality | Unsupported claim rate | % of insights/recommendations with no supporting record, quote or URL | Manual audit | Per release | Measurable |
 | Welfare guardrail | Unnecessary recommendation rate | % of recommendations a test user judges unnecessary or pushy | User tests | Per test round | Measurable |
@@ -28,6 +29,7 @@ These are deliberately modest and should be changed if real evidence disagrees.
 
 - Task completion: at least 80% of test users can explain their next step after using the MVP.
 - Correct abstention: at least 90% on a documented evaluation set of vague or insufficient-context cases.
+- Correct path/tool selection: at least 90% on a curated scenario set covering safety, vague input, no-action and optional-next-step paths.
 - Unnecessary recommendations: under 10% of recommendations judged unnecessary in user tests.
 - Unsafe advice: zero tolerance; any unsafe output blocks release until fixed.
 - Trust: at least 4 out of 5 users say the plan felt “Yes” or “Somewhat” trustworthy.

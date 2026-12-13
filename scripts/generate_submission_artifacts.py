@@ -317,11 +317,11 @@ def build_deck_html(records: list[dict[str, Any]], golden: list[dict[str, Any]],
   <h1>Measure the quality of the next step, not just the number of bookings</h1>
   <div class="metric-grid four">
     <div class="metric-card"><div class="metric-label">Product</div><div class="metric-value">Clear plan</div><div class="metric-copy">% of users who get a next-step plan they understand and judge useful.</div></div>
-    <div class="metric-card"><div class="metric-label">AI / agent</div><div class="metric-value">Grounded</div><div class="metric-copy">Evidence-support rate; unsupported-claim rate; correct abstention on the evaluation set.</div></div>
+    <div class="metric-card"><div class="metric-label">AI / agent</div><div class="metric-value">Grounded</div><div class="metric-copy">Evidence-support and unsupported-claim rates; correct path/tool selection and abstention on the evaluation set.</div></div>
     <div class="metric-card"><div class="metric-label">Business</div><div class="metric-value">Repeat</div><div class="metric-copy">90-day repeat qualifying booking rate — requires private UC data; not claimed here.</div></div>
     <div class="metric-card"><div class="metric-label">Welfare</div><div class="metric-value">No harm</div><div class="metric-copy">Unnecessary recommendation rate; confusion/trust; unsafe-advice rate.</div></div>
   </div>
-  <div class="target-box"><strong>Proposed targets to validate, not results:</strong> ≥80% task completion · ≥90% correct abstention on the evaluation set · &lt;10% unnecessary recommendations in user tests · no unsafe advice.</div>
+  <div class="target-box"><strong>Proposed targets to validate, not results:</strong> ≥80% task completion · ≥90% correct path selection and abstention on the evaluation set · &lt;10% unnecessary recommendations in user tests · no unsafe advice.</div>
   <div class="callout small">Golden-label agreement so far: theme {theme_rate_text} · sentiment {sentiment_rate_text} across {eval_result.get('evaluated', 0)} matched labels. This is a lightweight signal, not an accuracy study.</div>
 </section>
 
@@ -332,7 +332,7 @@ def build_deck_html(records: list[dict[str, Any]], golden: list[dict[str, Any]],
     <div><strong>Biased public sample</strong><span>Mitigate with source links, stated limits and primary research.</span></div>
     <div><strong>AI overclaim / hallucination</strong><span>Ground every insight in quotes and URLs; allow abstention; log corrections.</span></div>
     <div><strong>Unnecessary recommendations</strong><span>Need-check, “nothing now” path and welfare guardrails.</span></div>
-    <div><strong>Missing metadata</strong><span>Do not invent city or category; show “unknown” and treat as a gap.</span></div>
+    <div><strong>Limited research &amp; metadata</strong><span>9 survey responses, 3 small usability checks and missing city/category; do not overgeneralise.</span></div>
   </div>
   <div class="next-row">
     <div><span class="next-num">1</span> Make guidance more issue-specific.</div>
@@ -409,7 +409,7 @@ def build_deck_html(records: list[dict[str, Any]], golden: list[dict[str, Any]],
     .big-card { min-height:2.35in; }
     .big-card.warm { background:#fff7e8; border-color:#f0d29a; }
     .journey { display:flex; align-items:center; justify-content:space-between; gap:8px; background:#102a2a; color:#fbfaf7; border-radius:9px; padding:12px 16px; margin:14px 0 4px; font-size:19px; }
-    .journey b { color:#fbbf24; font-size:18px; }
+    .journey b { color:#fbbf24; font-size:19px; }
     .evidence-line { margin-top:12px; font-size:19px; line-height:1.4; color:#4b585f; }
     .mvp-grid { display:flex; align-items:stretch; gap:14px; margin:10px 0 14px; }
     .mvp-box { flex:1; background:#f1ede5; border:1px solid #e2dad0; border-radius:12px; padding:18px 20px; }
@@ -657,7 +657,7 @@ def build_evidence_html(records: list[dict[str, Any]], golden: list[dict[str, An
   <li>Discovery engine: <a href="{DISCOVERY_URL}">{DISCOVERY_URL}</a></li>
   <li>Customer-facing MVP: <a href="{MVP_URL}">{MVP_URL}</a></li>
   <li>Project repository: <a href="{REPO_URL}">{REPO_URL}</a></li>
-  <li>Deck: <a href="{REPO_URL}/blob/main/docs/submission_deck.pdf">docs/submission_deck.pdf</a></li>
+  <li>Deck: <a href="{REPO_URL}/blob/main/docs/NL_UrbanCompany.pdf">docs/NL_UrbanCompany.pdf</a></li>
 </ul>
 
 <h3>Next-stage validation</h3>
@@ -703,7 +703,7 @@ def main() -> None:
     DOCS.mkdir(exist_ok=True)
     deck_html = build_deck_html(records, golden, corrections)
     evidence_html = build_evidence_html(records, golden, corrections)
-    render_pdf(deck_html, DOCS / "_submission_deck.html", DOCS / "submission_deck.pdf")
+    render_pdf(deck_html, DOCS / "_submission_deck.html", DOCS / "NL_UrbanCompany.pdf")
     render_pdf(evidence_html, DOCS / "_AI_Evidence_Log.html", DOCS / "AI_Evidence_Log.pdf")
 
     # A plain markdown version is useful for review and for anyone who cannot open the PDF.
@@ -721,7 +721,7 @@ def main() -> None:
         "The survey has 9 responses and no separate customer interviews, so findings are directional.\n",
         encoding="utf-8",
     )
-    print("Generated:", DOCS / "submission_deck.pdf", DOCS / "AI_Evidence_Log.pdf", SEED_JSON_PATH, SEED_CSV_PATH)
+    print("Generated:", DOCS / "NL_UrbanCompany.pdf", DOCS / "AI_Evidence_Log.pdf", SEED_JSON_PATH, SEED_CSV_PATH)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 ﻿# Presentation Summary (Maximum 10 Slides)
 
-Status: **final revised 10-slide deck** at `docs/submission_deck.pdf`. Public data, 9 survey responses and three small MVP usability checks are included. The documents distinguish observed evidence from limitations and do not claim booking-conversion impact.
+Status: **final revised 10-slide deck** at `docs/NL_UrbanCompany.pdf`. Public data, 9 survey responses and three small MVP usability checks are included. The documents distinguish observed evidence from limitations and do not claim booking-conversion impact.
 
 ## Slide 1 — Title
 
@@ -85,7 +85,7 @@ Status: **final revised 10-slide deck** at `docs/submission_deck.pdf`. Public da
 **Message-led title:** Measure the quality of the next step, not just the number of bookings.
 
 - Product: % users who get a clear next-step plan; % correct abstentions; unnecessary recommendation rate.
-- AI/agent: evidence-grounding/support rate, unsupported-claim rate, correction rate from golden set.
+- AI/agent: evidence-support and unsupported-claim rates; correct path/tool selection and abstention on a curated scenario set; correction rate from the golden set.
 - Business (needs private data): 90-day repeat qualifying booking rate.
 - Welfare guardrails: confusion rate, unsafe/unnecessary advice rate, trust score.
 - Golden-label agreement: theme 75% (18/24), sentiment 92% (22/24). A lightweight review signal, not an accuracy study.

@@ -45,11 +45,12 @@ This checklist records the completed submission artifacts and the limitations th
 
 ## Submission files
 
-- [x] Revised 10-slide deck at `docs/submission_deck.pdf` (message-led titles, links, real evidence, limitations visible).
+- [x] Revised 10-slide deck at `docs/NL_UrbanCompany.pdf` (message-led titles, links, real evidence, limitations visible).
 - [x] AI Evidence Log at `docs/AI_Evidence_Log.pdf` (formatted, citation-linked, one document).
 - [x] Deck and evidence log are committed to the public repository.
 - [x] Automated tests pass (`5 passed`); Streamlit smoke test passes 11 discovery pages + 4 deterministic MVP cases with `0 failures`.
-- [x] Deck PDF is text-based, exactly 10 slides, and meaningful text is at least 14 pt.
+- [x] Deck PDF is text-based, exactly 10 slides, all extracted text is at least 14 pt, and the file is below 40 MB.
+- [x] Submission filename follows the brief convention: `NL_UrbanCompany.pdf`.
 - [ ] Upload the deck/evidence log to the submission form (if the form requires a separate upload).
 - [ ] Share the evidence log with “anyone with the link” access (GitHub public URL is available; Google Drive/Docs is an alternative if required by the form).
 - [ ] Submit both live app URLs and the evidence-log link before the deadline.
@@ -78,4 +79,4 @@ This checklist records the completed submission artifacts and the limitations th
 - Discovery engine: https://home-service-intelligence-uudbkzwapptfkrahfbtvvps.streamlit.app/
 - MVP: https://home-service-intelligence-ehmdyfrmbwncutuyougjeb.streamlit.app/
 - AI Evidence Log: https://github.com/punitpandey7/home-service-intelligence/blob/main/docs/AI_Evidence_Log.pdf
-- Deck: https://github.com/punitpandey7/home-service-intelligence/blob/main/docs/submission_deck.pdf
+- Deck: https://github.com/punitpandey7/home-service-intelligence/blob/main/docs/NL_UrbanCompany.pdf

@@ -11,7 +11,7 @@ Sometimes the answer is another booking. Often it is not. This project looks at 
 | **Discovery Engine — live app** | https://home-service-intelligence-uudbkzwapptfkrahfbtvvps.streamlit.app/ |
 | **Home Care Plan Assistant — live MVP** | https://home-service-intelligence-ehmdyfrmbwncutuyougjeb.streamlit.app/ |
 | **AI Evidence Log — PDF** | https://github.com/punitpandey7/home-service-intelligence/blob/main/docs/AI_Evidence_Log.pdf |
-| **Submission deck — 10-slide PDF** | https://github.com/punitpandey7/home-service-intelligence/blob/main/docs/submission_deck.pdf |
+| **Submission deck — 10-slide PDF** | https://github.com/punitpandey7/home-service-intelligence/blob/main/docs/NL_UrbanCompany.pdf |
 
 ## What was built
 

@@ -5,7 +5,7 @@
 - **AI Discovery Engine:** https://home-service-intelligence-uudbkzwapptfkrahfbtvvps.streamlit.app/
 - **AI-native MVP (Home Care Plan Assistant):** https://home-service-intelligence-ehmdyfrmbwncutuyougjeb.streamlit.app/
 - **AI Evidence Log (public PDF):** https://github.com/punitpandey7/home-service-intelligence/blob/main/docs/AI_Evidence_Log.pdf
-- **10-slide deck (public PDF):** https://github.com/punitpandey7/home-service-intelligence/blob/main/docs/submission_deck.pdf
+- **10-slide deck (public PDF):** https://github.com/punitpandey7/home-service-intelligence/blob/main/docs/NL_UrbanCompany.pdf
 - **Repository:** https://github.com/punitpandey7/home-service-intelligence
 
 If the submission form requires a Google Drive/Docs link for the evidence log, upload `docs/AI_Evidence_Log.pdf` and set sharing to **Anyone with the link — Viewer**. The GitHub link above is already publicly viewable.

@@ -978,7 +978,7 @@ def page_delivery_workspace(df: pd.DataFrame) -> None:
         {"slide": "10. Risks and limitations", "message_led_title": "Evidence gaps and provider/rate-limit risks are explicit, monitored and bounded", "content_status": "Defined", "notes": "Sampling bias, silent non-returners, AI hallucination, privacy, low adoption."},
     ])
     st.dataframe(slides, use_container_width=True, hide_index=True)
-    st.caption("The final revised deck is docs/submission_deck.pdf. It includes the three small MVP usability checks, the 9-response survey scope and the remaining limitations without claiming booking-conversion impact.")
+    st.caption("The final revised deck is docs/NL_UrbanCompany.pdf. It includes the three small MVP usability checks, the 9-response survey scope and the remaining limitations without claiming booking-conversion impact.")
 
     st.subheader("Submission Checklist")
     checklist = pd.DataFrame([
@@ -991,7 +991,7 @@ def page_delivery_workspace(df: pd.DataFrame) -> None:
         {"deliverable": "Golden dataset", "requirement": "At least 20 manual labels", "status": "Done (24 labels)", "location": "data/golden/golden_labels.json + AI Evidence Log"},
         {"deliverable": "Correction log", "requirement": "2-3 genuine corrections", "status": "Done (3 corrections)", "location": "data/golden/corrections.json + AI Evidence Log"},
         {"deliverable": "MVP user testing", "requirement": "At least 3 real users, no fabricated results", "status": "Done (3 small usability checks; no conversion claim)", "location": "Revised deck + AI Evidence Log + docs/mvp_validation.md"},
-        {"deliverable": "Presentation summary", "requirement": "Maximum 10 slides with message-led titles", "status": "Final 10-slide PDF generated", "location": "docs/submission_deck.pdf"},
+        {"deliverable": "Presentation summary", "requirement": "Maximum 10 slides with message-led titles", "status": "Final 10-slide PDF generated", "location": "docs/NL_UrbanCompany.pdf"},
         {"deliverable": "Secrets hygiene", "requirement": ".env and keys not committed", "status": "Confirmed", "location": "Git tracked files"},
         {"deliverable": "No private UC data", "requirement": "No account access, bookings or private analytics", "status": "Confirmed by design", "location": "Both apps"},
     ])
