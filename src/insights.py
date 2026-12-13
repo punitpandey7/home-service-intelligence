@@ -38,7 +38,12 @@ def generate_theme_insights(records: list[dict[str, Any]], max_insights: int = 8
         groups[theme].append(r)
 
     insights = []
-    for theme, items in sorted(groups.items(), key=lambda kv: len(kv[1]), reverse=True)[:max_insights]:
+    ranked = [
+        (theme, items)
+        for theme, items in sorted(groups.items(), key=lambda kv: len(kv[1]), reverse=True)
+        if theme != "Other / unclear"
+    ]
+    for theme, items in ranked[:max_insights]:
         sources = sorted({safe_str(r.get("source_platform")) for r in items if safe_str(r.get("source_platform"))})
         urls = [safe_str(r.get("original_url")) for r in items if safe_str(r.get("original_url"))]
         cats = sorted({safe_str(r.get("service_category")) for r in items if safe_str(r.get("service_category"))})

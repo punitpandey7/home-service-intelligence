@@ -17,7 +17,7 @@ from src.cleaning import clean_records
 from src.classification import classify_records
 from src.ingestion import ingest_uploaded_file
 from src.storage import clear_records, export_records, init_db, load_records, load_records_df, upsert_records
-from src.utils import utc_now_iso
+from src.utils import normalize_meta_value, utc_now_iso
 from src.vector_store import index_records, keyword_search, semantic_search
 from src.insights import generate_theme_insights, llm_enrich_insight
 from src.evidence_log import load_golden_labels, save_golden_labels, upsert_golden_label, load_corrections, add_correction, evaluate_golden, build_evidence_log_payload
@@ -37,11 +37,43 @@ def _init_state() -> None:
     st.session_state.setdefault("last_upload_name", None)
 
 
+SEED_JSON_PATH = ROOT / "data/seed/records_classified.json"
+SEED_CSV_PATH = ROOT / "data/seed/records_classified.csv"
+
+
+def _seed_public_sample_if_empty() -> None:
+    """Load the committed public sample on first run.
+
+    Streamlit Community Cloud storage is ephemeral. Without a seed, a redeploy
+    can leave evaluators on an empty app. The seed keeps the public demo
+    reproducible while still allowing uploads to replace/extend it.
+    """
+    if load_records():
+        return
+    try:
+        if SEED_JSON_PATH.exists():
+            seed_records = json.loads(SEED_JSON_PATH.read_text(encoding="utf-8"))
+        elif SEED_CSV_PATH.exists():
+            seed_records = pd.read_csv(SEED_CSV_PATH).to_dict(orient="records")
+        else:
+            return
+        cleaned, _ = clean_records(seed_records)
+        if cleaned:
+            upsert_records(cleaned)
+            export_records(load_records())
+            st.session_state["demo_seeded"] = True
+    except Exception as exc:  # keep the app usable even if the optional seed is malformed
+        st.session_state["demo_seed_error"] = str(exc)[:300]
+
+
 def _load_df() -> pd.DataFrame:
     df = load_records_df()
     if df.empty:
         return df
-    for col in ["source_platform", "service_category", "city", "language", "source_type", "primary_theme", "sentiment", "classification_status"]:
+    for col in ["source_platform", "service_category", "city", "language", "source_type"]:
+        if col in df.columns:
+            df[col] = df[col].apply(normalize_meta_value)
+    for col in ["primary_theme", "sentiment", "classification_status"]:
         if col in df.columns:
             df[col] = df[col].fillna("").astype(str)
     return df
@@ -140,11 +172,16 @@ def _render_data_health(df: pd.DataFrame) -> None:
     c3.metric("With URL", f"{(df.get('original_url', pd.Series(dtype=str)).fillna('').astype(str).str.startswith('http')).sum():,}")
     c4.metric("Urban Company mentions", f"{int(df.get('mentions_urban_company', pd.Series([False]*len(df))).fillna(False).astype(bool).sum()):,}")
     c5.metric("AI-classified", f"{classified:,}")
+    theme_count = int(df.get("primary_theme", pd.Series(dtype=str)).fillna("").replace("", pd.NA).dropna().nunique())
+    date_col = "publication_date" if "publication_date" in df.columns else ("collection_date" if "collection_date" in df.columns else "")
+    date_values = [str(v) for v in df.get(date_col, pd.Series(dtype=str)).fillna("").astype(str).tolist() if str(v).strip()] if date_col else []
+    date_text = f"{min(date_values)} to {max(date_values)}" if date_values else "not available"
+    st.caption(f"Identified themes: {theme_count} · Date range: {date_text}")
 
 
 def page_overview(df: pd.DataFrame) -> None:
     st.title("Executive Overview")
-    st.caption("Sprint 2: ingestion + cleaning + AI classification (Groq) with evidence-traceable records.")
+    st.caption("Public evidence, cleaned and AI-classified. Every output keeps its source text and URL for review.")
 
     _render_data_health(df)
     if df.empty:
@@ -283,7 +320,7 @@ def page_feedback_explorer(df: pd.DataFrame) -> None:
 
 def page_theme_analysis(df: pd.DataFrame) -> None:
     st.title("Theme Analysis")
-    st.caption("Sprint 2: AI classification of themes, needs, motivations, pain points, and repeat/non-return evidence signals.")
+    st.caption("AI-classified themes, needs, pain points and repeat/non-return signals. Treat patterns as hypotheses, not causes.")
 
     if df.empty:
         st.info("Upload data first.")
@@ -354,7 +391,7 @@ def page_theme_analysis(df: pd.DataFrame) -> None:
     classified_df = df[_is_classified(df)].copy() if not df.empty else df
     if classified_df.empty:
         st.warning("No classified records yet. Click **Run AI Classification (Groq)** after setting `GROQ_API_KEY` in `.env`.")
-        st.markdown("**What Sprint 2 extracts per record:** primary/secondary theme, need, motivation, pain point, expectation, behaviour, workaround, explicit/inferred repeat & non-return evidence, sentiment, evidence quote, confidence.")
+        st.markdown("**What the classifier extracts per record:** primary/secondary theme, need, motivation, pain point, expectation, behaviour, workaround, explicit/inferred repeat & non-return evidence, sentiment, evidence quote, confidence.")
         return
 
     st.success(f"{len(classified_df):,} classified record(s) available.")
@@ -379,9 +416,26 @@ def page_theme_analysis(df: pd.DataFrame) -> None:
         if not cross.empty:
             st.plotly_chart(px.bar(cross, x="service_category", y="count", color="primary_theme", barmode="stack"), use_container_width=True)
 
+    st.subheader("City-wise themes (only where city is available)")
+    if "city" in classified_df.columns:
+        known_city = classified_df[classified_df["city"].fillna("").astype(str).str.strip() != ""].copy()
+        if known_city.empty:
+            st.info("City is missing for these public records. No city comparison is shown rather than inventing one.")
+        elif len(known_city) < 5:
+            st.info(f"Only {len(known_city)} classified record(s) include a city. That is too few for a comparison; treat city as unknown.")
+        else:
+            city_cross = (
+                known_city.groupby(["city", "primary_theme"], dropna=False).size().reset_index(name="count")
+            )
+            st.plotly_chart(px.bar(city_cross, x="city", y="count", color="primary_theme", barmode="stack"), use_container_width=True)
+            st.caption("Only records with an explicit city are included. Missing city is not treated as a category.")
+    else:
+        st.info("No city field is available in this dataset.")
+
     st.subheader("Needs / pain points / workarounds (evidence-backed table)")
     cols = [c for c in ["record_id", "source_platform", "primary_theme", "customer_need", "pain_point", "alternative_workaround", "evidence_quote", "original_url", "confidence_score"] if c in classified_df.columns]
     st.dataframe(classified_df[cols], use_container_width=True, hide_index=True)
+    st.caption("Batch mode extracts the core fields needed for discovery. A blank motivation, expectation or workaround means the text did not support a safe extraction; it is left blank rather than inferred.")
 
     st.subheader("Repeat / non-return signals (explicit vs inferred)")
     if "repeat_non_return_signal" in classified_df.columns:
@@ -393,7 +447,7 @@ def page_theme_analysis(df: pd.DataFrame) -> None:
 
 def page_insight_explorer(df: pd.DataFrame) -> None:
     st.title("AI Insight Explorer")
-    st.caption("Sprint 4: evidence-backed insight generation from classified records. Insights are hypotheses/patterns, not confirmed causes.")
+    st.caption("Evidence-backed insight generation from classified records. Insights are hypotheses/patterns, not confirmed causes.")
 
     if df.empty:
         st.info("Upload data first.")
@@ -428,6 +482,7 @@ def page_insight_explorer(df: pd.DataFrame) -> None:
             b.metric("Unique sources", ins.get("unique_source_count", 0))
             c.metric("Confidence", ins.get("confidence_level", "unknown"))
             d.write(f"Label: **{ins.get('evidence_label','')}**")
+            st.caption("Human validation status: **Pending** — this is a generated hypothesis. A reviewer must check the supporting quotes and URLs before it is treated as a finding.")
             st.write("**Customer problem/pattern:**", ins.get("customer_problem_or_pattern", ""))
             st.write("**Potential opportunity:**", ins.get("potential_product_opportunity", ""))
             st.write("**90-day repeat relevance:**", ins.get("relationship_to_90_day_repeat", ""))
@@ -443,7 +498,7 @@ def page_insight_explorer(df: pd.DataFrame) -> None:
 
 def page_semantic_search(df: pd.DataFrame) -> None:
     st.title("Semantic Research Assistant")
-    st.caption("Sprint 3: semantic search over ingested records (Sentence Transformers + ChromaDB) with evidence-backed results.")
+    st.caption("Semantic search over ingested records with evidence-backed results and an abstention path when the evidence is thin.")
 
     if df.empty:
         st.info("Upload data first.")
@@ -582,7 +637,7 @@ def page_semantic_search(df: pd.DataFrame) -> None:
 
 def page_opportunity_prioritisation(df: pd.DataFrame) -> None:
     st.title("Opportunity Prioritisation")
-    st.caption("Sprint 4: preliminary evidence-linked opportunity scoring. Scores are decision support, not proof.")
+    st.caption("Preliminary evidence-linked opportunity scoring. Scores are decision support, not proof of business impact.")
 
     insights = st.session_state.get("insights", [])
     if not insights:
@@ -642,20 +697,31 @@ def page_opportunity_prioritisation(df: pd.DataFrame) -> None:
 
 def page_evidence_log(df: pd.DataFrame) -> None:
     st.title("AI Evidence Log")
-    st.caption("Sprint 4: validation and audit trail. Includes golden dataset labels, AI-vs-human comparison, correction log, and export.")
+    st.caption("Validation and audit trail: sources, golden labels, AI-vs-human comparison, insight evidence, correction log, limitations and export.")
     if df.empty:
         st.info("No data loaded yet.")
         return
 
     st.subheader("A. Sources analyzed")
+    work = df.copy()
+    work["_source"] = work.get("source_platform", "").fillna("").replace("", "unknown")
+    work["_date"] = work.get("publication_date", pd.Series([""] * len(work))).fillna("").astype(str)
     summary = (
-        df.assign(source_platform=df.get("source_platform", "").fillna("").replace("", "unknown"))
-        .groupby("source_platform", dropna=False)
-        .size()
-        .reset_index(name="record_count")
+        work.groupby("_source", dropna=False)
+        .agg(
+            record_count=("record_id", "count"),
+            earliest_publication=("_date", lambda s: min([x for x in s if x] or [""])),
+            latest_publication=("_date", lambda s: max([x for x in s if x] or [""])),
+        )
+        .reset_index()
+        .rename(columns={"_source": "source_platform"})
         .sort_values("record_count", ascending=False)
     )
     st.dataframe(summary, use_container_width=True, hide_index=True)
+    st.caption(
+        "Collection method: public app-store review pages, public review/community sites and public posts, collected manually or through public endpoints. "
+        "Original text and source URL are retained per record. No private Urban Company account, booking, payment or customer-contact data was used."
+    )
 
     st.subheader("B. Golden dataset (manual labels) — target >= 20")
     golden = load_golden_labels()
@@ -704,7 +770,27 @@ def page_evidence_log(df: pd.DataFrame) -> None:
     else:
         st.info("No golden labels yet.")
 
-    st.subheader("D. AI correction log (add 2-3 genuine examples)")
+    st.subheader("D. Insight evidence")
+    insights = st.session_state.get("insights", [])
+    if not insights:
+        st.info("Generate insights on the AI Insight Explorer page to populate this section. Each insight keeps its supporting quotes, URLs, confidence and limitations.")
+    else:
+        for ins in insights[:10]:
+            with st.container(border=True):
+                st.markdown(f"**{ins.get('title', 'Insight')}**")
+                st.write(ins.get("explanation", ""))
+                st.write(
+                    f"Confidence: **{ins.get('confidence_level', 'unknown')}** · "
+                    f"Label: **{ins.get('evidence_label', '')}** · "
+                    f"Records: **{ins.get('record_count', 0)}** · "
+                    f"Sources: **{ins.get('unique_source_count', 0)}**"
+                )
+                st.write("Limitations:", ins.get("data_limitations", ""))
+                quotes = ins.get("supporting_quotes", []) or []
+                if quotes:
+                    st.dataframe(pd.DataFrame(quotes), use_container_width=True, hide_index=True)
+
+    st.subheader("E. AI correction log (2-3 genuine examples)")
     corrections = load_corrections()
     with st.form("correction_form"):
         corr_id = st.text_input("Record ID (optional)", value="")
@@ -723,17 +809,18 @@ def page_evidence_log(df: pd.DataFrame) -> None:
     if corrections:
         st.dataframe(pd.DataFrame(corrections), use_container_width=True, hide_index=True)
 
-    st.subheader("E. Research limitations / bias")
+    st.subheader("F. Research limitations / bias")
     st.markdown("""
 - **Negative-review bias:** vocal dissatisfied users may be overrepresented.
 - **Silent non-returners:** users who simply don't come back may leave no public trace.
 - **Platform bias:** app stores/Reddit/forums represent different populations.
 - **Attribution bias:** complaints do not prove churn causation.
 - **No private retention data:** public feedback cannot provide actual 90-day repeat rates.
+- **Missing metadata:** city and service category are blank for many records and are not inferred.
+- **Validation gap:** the golden labels are a lightweight internal review, not an independent audit; real-user MVP tests are still pending.
 """)
 
     st.subheader("Export AI Evidence Log")
-    insights = st.session_state.get("insights", [])
     payload = build_evidence_log_payload(load_records(), load_golden_labels(), load_corrections(), insights)
     c1, c2 = st.columns(2)
     with c1:
@@ -758,37 +845,66 @@ def page_kpi_decomposition(df: pd.DataFrame) -> None:
     st.dataframe(decomp, use_container_width=True, hide_index=True)
     st.info("Do not claim public feedback provides actual retention numbers. Use this as a hypothesis map to be validated with product analytics and primary research.")
 
+def _render_survey_table(sdf: pd.DataFrame, label: str = "") -> None:
+    if label:
+        st.caption(label)
+    st.write(f"Loaded {len(sdf)} response(s), {len(sdf.columns)} column(s).")
+    st.dataframe(sdf.head(50), use_container_width=True)
+    cols = st.multiselect(
+        "Select columns to summarize",
+        options=list(sdf.columns),
+        default=list(sdf.columns)[: min(5, len(sdf.columns))],
+        key=f"survey_cols_{label or 'upload'}",
+    )
+    for c in cols:
+        vc = sdf[c].fillna("(blank)").astype(str).value_counts().head(10).reset_index()
+        vc.columns = [c, "count"]
+        st.write(f"Column: {c}")
+        st.dataframe(vc, use_container_width=True, hide_index=True)
+
+
 def page_survey_interview(df: pd.DataFrame) -> None:
     st.title("Primary Research Integration")
-    st.caption("Upload survey CSV and interview notes (separately). Do not merge sources without labels.")
+    st.caption("Survey + interview evidence, kept separate from public feedback. Small samples are directional, not representative.")
     st.subheader("Survey responses (CSV)")
-    survey_file = st.file_uploader("Upload survey CSV", type=["csv"], key="survey_csv")
+    survey_file = st.file_uploader("Upload survey CSV (optional — a 9-response sample is preloaded)", type=["csv"], key="survey_csv")
+    preloaded = ROOT / "docs/survey_responses.csv"
     if survey_file is not None:
         try:
-            sdf = pd.read_csv(survey_file)
-            st.write(f"Loaded {len(sdf)} response(s), {len(sdf.columns)} column(s).")
-            st.dataframe(sdf.head(50), use_container_width=True)
-            cols = st.multiselect("Select columns to summarize", options=list(sdf.columns), default=list(sdf.columns)[: min(5, len(sdf.columns))])
-            for c in cols:
-                vc = sdf[c].fillna("(blank)").astype(str).value_counts().head(10).reset_index()
-                vc.columns = [c, "count"]
-                st.write(f"Column: {c}")
-                st.dataframe(vc, use_container_width=True, hide_index=True)
+            _render_survey_table(pd.read_csv(survey_file), "Uploaded survey")
         except Exception as e:
             st.error(f"Could not read survey CSV: {e}")
+    elif preloaded.exists():
+        try:
+            _render_survey_table(pd.read_csv(preloaded), "Preloaded public sample (9 responses, 2026-11-24 to 2026-12-09)")
+        except Exception as e:
+            st.error(f"Could not read preloaded survey CSV: {e}")
+    synthesis = ROOT / "docs/survey_synthesis.md"
+    if synthesis.exists():
+        with st.expander("Preloaded survey synthesis (read-only)"):
+            st.markdown(synthesis.read_text(encoding="utf-8"))
+    st.divider()
     st.subheader("Interview notes")
-    notes = st.text_area("Paste interview notes (keep source anonymous)", height=160)
+    st.caption("No interview transcripts have been completed yet. Four survey respondents said they were open to a follow-up; do not invent notes.")
+    notes = st.text_area("Paste interview notes (keep source anonymous)", height=160, placeholder="Only paste real, consented notes. Do not fabricate.")
     if st.button("Save interview note (local session)"):
-        notes_list = st.session_state.get("interview_notes", [])
-        notes_list.append({"saved_at": utc_now_iso(), "note": notes})
-        st.session_state["interview_notes"] = notes_list
-        st.success("Saved in session.")
+        if not notes.strip():
+            st.error("Please paste a real note first.")
+        else:
+            notes_list = st.session_state.get("interview_notes", [])
+            notes_list.append({"saved_at": utc_now_iso(), "note": notes})
+            st.session_state["interview_notes"] = notes_list
+            st.success("Saved in session.")
     if st.session_state.get("interview_notes"):
         st.dataframe(pd.DataFrame(st.session_state["interview_notes"]), use_container_width=True, hide_index=True)
 
 def page_problem_definition(df: pd.DataFrame) -> None:
     st.title("Problem Definition Workspace")
     st.caption("Define and compare candidate problems based on evidence. Do not auto-select.")
+    hypothesis_path = ROOT / "docs/problem_hypothesis.md"
+    if hypothesis_path.exists():
+        with st.expander("Current provisional selection (read-only)", expanded=False):
+            st.markdown(hypothesis_path.read_text(encoding="utf-8"))
     template = {"target_customer_segment":"","customer_scenario":"","customer_journey":"","product_outcome":"","customer_pain_point":"","root_cause_hypothesis":"","existing_workaround":"","customer_value":"","business_value":"","supporting_evidence":"","confidence_level":"low/medium/high","assumptions_requiring_validation":"","evidence_label":"Requires primary research validation"}
     problems = st.session_state.get("problem_candidates", [])
     with st.form("problem_form"):
@@ -812,9 +928,14 @@ def page_delivery_workspace(df: pd.DataFrame) -> None:
     st.caption("Mandatory assignment artifacts: MVP test template, success metrics, risk register, submission checklist. No fabricated results.")
 
     st.subheader("MVP User Testing Template (exportable)")
-    test_rows = pd.DataFrame([{"user_id":"U1","segment":"","scenario":"","initial_expectation":"","task_completed":"","observed_behaviour":"","confusion_or_friction":"","user_feedback":"","feature_usefulness":"","suggestions":"","next_iteration_change":""}])
+    template_path = ROOT / "docs/mvp_user_testing_template.csv"
+    if template_path.exists():
+        test_rows = pd.read_csv(template_path)
+    else:
+        test_rows = pd.DataFrame([{"user_id":"U1","segment":"","scenario":"","initial_expectation":"","task_completed":"","observed_behaviour":"","confusion_or_friction":"","user_feedback":"","feature_usefulness":"","suggestions":"","next_iteration_change":""}])
     edited = st.data_editor(test_rows, num_rows="dynamic", use_container_width=True, key="mvp_test_rows")
     st.download_button("Download test template (CSV)", data=edited.to_csv(index=False).encode('utf-8-sig'), file_name="mvp_user_testing_template.csv", mime="text/csv")
+    st.caption("These are blank protocol rows. Only fill them with real, consented test notes. Internal QA walkthroughs are documented separately in docs/mvp_validation.md and are not counted as user tests.")
 
     st.subheader("Success Metrics (definitions)")
     metrics = pd.DataFrame([
@@ -836,47 +957,55 @@ def page_delivery_workspace(df: pd.DataFrame) -> None:
         {"risk":"Privacy leakage in uploads","why_it_matters":"Trust/legal risk","likelihood":"Low","impact":"High","mitigation":"PII detection/redaction guidance; no private DB access","monitoring_signal":"PII incidents"},
     ])
     st.data_editor(risks, num_rows="dynamic", use_container_width=True, key="risk_rows")
-    st.caption("Update this register for the final selected MVP and target segment.")
+    risk_doc = ROOT / "docs/risk_register.md"
+    if risk_doc.exists():
+        with st.expander("Open the full final risk register (markdown)"):
+            st.markdown(risk_doc.read_text(encoding="utf-8"))
+    st.caption("The editable table is a working register; the markdown file is the final narrative version with triggers and owners.")
 
     st.subheader("Presentation Summary (maximum 10 slides)")
     slides = pd.DataFrame([
-        {"slide": "1. Title", "message_led_title": "Evidence-led home-care next-step hypothesis", "content_status": "Draft", "notes": "Title, one-line scope, links to both apps. No personal names."},
+        {"slide": "1. Title", "message_led_title": "The service ends. The next decision begins.", "content_status": "Final", "notes": "Title, one-line scope, links to both apps and the AI Evidence Log. No personal names."},
         {"slide": "2. Business metric decomposition", "message_led_title": "The outcome is a second qualifying booking within 90 days, not app engagement", "content_status": "Defined", "notes": "North Star, leading indicator, product outcome, guardrail."},
-        {"slide": "3. AI Discovery Engine", "message_led_title": "The engine converts public feedback into traceable evidence, not opinions", "content_status": "Built", "notes": "Ingest → clean → classify → embed/search → evidence-backed insights → evidence log."},
-        {"slide": "4. Discovery findings", "message_led_title": "Public evidence points to recurring trust, reliability and support-resolution frictions", "content_status": "Preliminary public-data finding", "notes": "Use actual counts and source links from the Evidence Log; do not generalize to all customers."},
+        {"slide": "3. AI Discovery Engine", "message_led_title": "From 189 public posts to traceable evidence in five moves", "content_status": "Built and seeded", "notes": "Ingest → clean → classify → embed/search → evidence-backed insights → evidence log."},
+        {"slide": "4. Discovery findings", "message_led_title": "Public complaints cluster around service quality, price clarity, reliability and support", "content_status": "Final sample finding", "notes": "Use actual counts and source links from the Evidence Log; do not generalize to all customers."},
         {"slide": "5. User research", "message_led_title": "Convenience drives use, but the next step after service is often unclear", "content_status": "Survey synthesized (9 responses)", "notes": "Use docs/survey_synthesis.md; small sample, directional only. Interviews still pending."},
         {"slide": "6. Target segment and problem", "message_led_title": "After a service, customers need a clear next step — not a push to book", "content_status": "Provisional selection", "notes": "See docs/problem_hypothesis.md; validate with more responses and 3 MVP tests."},
         {"slide": "7. Solution and MVP", "message_led_title": "A non-promotional plan assistant helps customers decide the next home-care step", "content_status": "Prototype built", "notes": "No booking/payments; abstains when context is insufficient; explains why."},
-        {"slide": "8. MVP testing", "message_led_title": "Testing must show usefulness, trust and no unnecessary recommendations", "content_status": "Pending 3 real user tests", "notes": "Use the exported template; report observed behaviour and corrections, not invented results."},
+        {"slide": "8. MVP testing", "message_led_title": "Three scripted walkthroughs show the guardrails work. Real-user evidence is still missing.", "content_status": "Internal QA done; 3 real tests pending", "notes": "Use the exported template; report observed behaviour and corrections, not invented results. Internal QA is not a substitute for user tests."},
         {"slide": "9. Success metrics", "message_led_title": "Measure task completion and correct abstention alongside welfare guardrails", "content_status": "Defined", "notes": "Include tool-selection accuracy, unsupported recommendation rate, unnecessary recommendation rate."},
         {"slide": "10. Risks and limitations", "message_led_title": "Evidence gaps and provider/rate-limit risks are explicit, monitored and bounded", "content_status": "Defined", "notes": "Sampling bias, silent non-returners, AI hallucination, privacy, low adoption."},
     ])
     st.dataframe(slides, use_container_width=True, hide_index=True)
-    st.caption("Draft only. Replace pending placeholders with real research/testing outputs before presenting.")
+    st.caption("The deck is generated in docs/submission_deck.pdf. Pending items are limited to the 3 real external user tests and 6+ additional survey responses; do not mark them complete without evidence.")
 
     st.subheader("Submission Checklist")
     checklist = pd.DataFrame([
-        {"deliverable": "Public discovery engine", "requirement": "Deployable and publicly accessible", "status": "Deployed", "location": "Streamlit discovery app URL"},
+        {"deliverable": "Public discovery engine", "requirement": "Deployable and publicly accessible", "status": "Deployed; auto-seeds public sample", "location": "Streamlit discovery app URL"},
         {"deliverable": "Public customer-facing MVP", "requirement": "Separate app, not a generic chatbot", "status": "Deployed", "location": "Streamlit MVP URL"},
-        {"deliverable": "Evidence log export", "requirement": "Traceable sources and evidence payload", "status": "Export available", "location": "AI Evidence Log page"},
-        {"deliverable": "Public feedback dataset", "requirement": "Public/permitted data only", "status": "Collected", "location": "data/raw/all_public_reviews.csv (local; not committed)"},
-        {"deliverable": "Survey responses", "requirement": "10-15+ real responses", "status": "Partial (9 responses)", "location": "docs/survey_responses.csv + docs/survey_synthesis.md"},
+        {"deliverable": "Evidence log export", "requirement": "Traceable sources and evidence payload", "status": "Export + formatted PDF", "location": "AI Evidence Log page + docs/AI_Evidence_Log.pdf"},
+        {"deliverable": "Public feedback dataset", "requirement": "Public/permitted data only", "status": "170 usable; committed seed", "location": "data/seed/records_classified.json (CSV also available)"},
+        {"deliverable": "Classification", "requirement": "All usable records classified", "status": "Completed", "location": "data/processed/records_classified.json + evidence log"},
+        {"deliverable": "Survey responses", "requirement": "10-15+ real responses", "status": "Partial (9 responses; directional)", "location": "docs/survey_responses.csv + docs/survey_synthesis.md"},
         {"deliverable": "Golden dataset", "requirement": "At least 20 manual labels", "status": "Done (24 labels)", "location": "data/golden/golden_labels.json + AI Evidence Log"},
         {"deliverable": "Correction log", "requirement": "2-3 genuine corrections", "status": "Done (3 corrections)", "location": "data/golden/corrections.json + AI Evidence Log"},
-        {"deliverable": "MVP user testing", "requirement": "At least 3 real users, no fabricated results", "status": "Pending", "location": "Delivery Workspace template"},
-        {"deliverable": "Presentation summary", "requirement": "Maximum 10 slides with message-led titles", "status": "Draft updated", "location": "This page + docs/presentation_summary.md"},
+        {"deliverable": "MVP user testing", "requirement": "At least 3 real users, no fabricated results", "status": "Internal QA done; 3 real tests pending", "location": "docs/mvp_validation.md + Delivery Workspace template"},
+        {"deliverable": "Presentation summary", "requirement": "Maximum 10 slides with message-led titles", "status": "Final 10-slide PDF generated", "location": "docs/submission_deck.pdf"},
         {"deliverable": "Secrets hygiene", "requirement": ".env and keys not committed", "status": "Confirmed", "location": "Git tracked files"},
         {"deliverable": "No private UC data", "requirement": "No account access, bookings or private analytics", "status": "Confirmed by design", "location": "Both apps"},
     ])
     st.dataframe(checklist, use_container_width=True, hide_index=True)
-    st.caption("Update statuses with real evidence before submission. Do not mark pending items complete without evidence.")
+    st.caption("Status reflects the artifacts generated on 13 Dec 2026. Pending items stay pending until real evidence exists.")
 
 def main() -> None:
     _init_state()
     init_db()
+    _seed_public_sample_if_empty()
 
     st.sidebar.title("Home Service Intelligence")
-    st.sidebar.caption("Discovery engine (Sprint 2 in progress)")
+    st.sidebar.caption("Discovery engine — public evidence with traceable sources")
+    if st.session_state.get("demo_seeded"):
+        st.sidebar.info("Preloaded 170-record public sample. Upload your own data to replace or extend it.")
     _sidebar_upload()
 
     page = st.sidebar.radio(
@@ -897,6 +1026,11 @@ def main() -> None:
     )
 
     df = _load_df()
+    if not df.empty and _is_classified(df).any() and not st.session_state.get("insights"):
+        try:
+            st.session_state["insights"] = generate_theme_insights(load_records(), max_insights=6)
+        except Exception:
+            pass
     if page == "Executive Overview":
         page_overview(df)
     elif page == "Customer Feedback Explorer":

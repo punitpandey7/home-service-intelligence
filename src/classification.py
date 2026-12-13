@@ -7,7 +7,7 @@ from typing import Any
 
 from dotenv import load_dotenv
 
-from .utils import safe_str, utc_now_iso
+from .utils import normalize_meta_value, safe_str, utc_now_iso
 
 load_dotenv()
 
@@ -267,8 +267,8 @@ def classify_record(record: dict[str, Any], client: Any = None) -> dict[str, Any
                 "explicit_non_return_evidence": _normalize_evidence_field(obj.get("explicit_non_return_evidence")),
                 "repeat_non_return_signal": safe_str(obj.get("repeat_non_return_signal")) or "unclear",
                 "sentiment": _normalize_sentiment(obj.get("sentiment")),
-                "relevant_service_category": safe_str(obj.get("relevant_service_category")) or safe_str(base.get("service_category")),
-                "relevant_city": safe_str(obj.get("relevant_city")) or safe_str(base.get("city")),
+                "relevant_service_category": normalize_meta_value(obj.get("relevant_service_category")) or normalize_meta_value(base.get("service_category")),
+                "relevant_city": normalize_meta_value(obj.get("relevant_city")) or normalize_meta_value(base.get("city")),
                 "evidence_quote": evidence_quote,
                 "confidence_score": _normalize_confidence(obj.get("confidence_score")),
                 "confidence_rationale": safe_str(obj.get("confidence_rationale")),

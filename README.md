@@ -1,96 +1,147 @@
 # Home Service Intelligence
 
-An evidence-led research and product workspace for understanding why customers do or do not complete another home-service booking within 90 days, and for prototyping a customer-facing AI-native MVP based on validated findings.
+An evidence-led research workspace for understanding why customers do or do not complete another Urban Company booking within 90 days, plus a separate AI-native customer MVP built on the provisional problem.
+
+> Public data only. No private Urban Company account, booking, payment or customer-contact data is used. Research outputs are labelled as evidence, hypothesis or requiring validation. The MVP is a prototype and does not book services.
 
 ## Live apps
-- Discovery engine: https://home-service-intelligence-uudbkzwapptfkrahfbtvvps.streamlit.app/
-- Customer-facing MVP: https://home-service-intelligence-ehmdyfrmbwncutuyougjeb.streamlit.app/
 
-Both apps are prototypes. Research outputs require validation; the MVP does not book services or access private data.
+- **AI Discovery Engine:** https://home-service-intelligence-uudbkzwapptfkrahfbtvvps.streamlit.app/
+- **Home Care Plan Assistant (MVP):** https://home-service-intelligence-ehmdyfrmbwncutuyougjeb.streamlit.app/
+- **AI Evidence Log:** https://github.com/punitpandey7/home-service-intelligence/blob/main/docs/AI_Evidence_Log.pdf
+- **Submission deck:** https://github.com/punitpandey7/home-service-intelligence/blob/main/docs/submission_deck.pdf
 
-This repository contains two connected but distinct products:
+The two apps are deployed separately. The MVP is not a generic chatbot: it returns a structured next-step plan, can ask clarifying questions and can say that no service is needed right now.
 
-1. **AI-powered Customer Discovery Engine** (`app/streamlit_app.py`) — ingests public customer feedback, cleans/classifies it, supports semantic search, and generates evidence-backed insights.
-2. **AI-native Customer MVP** (`app/mvp_app.py`) — a separate customer-facing prototype (Home Care Plan Assistant) that generates a structured, non-promotional home-care plan from user input. It is a prototype pending validation with real research/users.
+## What is inside
 
-## Key principles
-- Evidence over assumptions: insights must be traceable to source records and URLs.
-- No fabricated data, quotes, or statistics.
-- Public/permitted data only (no logged-in scraping, no private Urban Company data/app access).
-- AI outputs are labeled as observed evidence, hypothesis, or requiring validation.
-- Non-AI functionality remains available when an LLM API key is not configured.
+### 1. AI Discovery Engine (`app/streamlit_app.py`)
+
+A research workspace that:
+
+- ingests public CSV/JSON feedback;
+- cleans, validates and deduplicates records while preserving the original text;
+- classifies records with Groq into themes, customer needs, pain points, sentiment, repeat/non-return signals and evidence quotes;
+- supports semantic search with Sentence Transformers + ChromaDB, with keyword fallback;
+- groups evidence into insights and a transparent opportunity matrix;
+- keeps source URLs visible and exports an AI Evidence Log.
+
+The dashboard includes Executive Overview, Customer Feedback Explorer, Theme Analysis, AI Insight Explorer, Semantic Research Assistant, Opportunity Prioritisation, AI Evidence Log, Business KPI Decomposition, Primary Research, Problem Definition and Delivery Workspace pages.
+
+### 2. Home Care Plan Assistant (`app/mvp_app.py`)
+
+A separate customer-facing prototype for the "what next?" moment after a home service.
+
+- Input: last service, rough date, household context, current concern and handling preference.
+- Output: a short structured plan, a reason for each step, a safety note when relevant, or "no new service needed now".
+- Abstains or asks clarifying questions when the context is too thin.
+- No booking, payments, professional contact, discounts, coupons, memberships or pricing advice.
+- Has a rule-based fallback when the LLM is unavailable.
+
+## Current evidence status
+
+- Public records collected: **189**.
+- Usable records after cleaning/dedupe: **170**.
+- AI-classified records: **170/170** (batch classification with checkpoints and retries).
+- Public source mix: Google Play, Apple App Store, Trustpilot, Reddit, MouthShut and ConsumerComplaints.
+- Golden labels: **24**, prepared from real public records with review notes.
+- Genuine AI corrections: **3**.
+- Survey responses: **9** (24 Nov - 9 Dec 2026). Small and directional, not representative.
+- Real external MVP user tests: **still pending**. Internal QA walkthroughs are documented separately and are not counted as user research.
+
+The committed seed in `data/seed/records_classified.json` keeps the public demo populated even when Streamlit Community Cloud resets its ephemeral storage.
+
+## Submission artifacts
+
+- `docs/submission_deck.pdf` - final 10-slide deck.
+- `docs/AI_Evidence_Log.pdf` - formatted, citation-linked evidence log.
+- `docs/AI_Evidence_Log.md` - plain-text pointer and status.
+- `docs/presentation_summary.md` - slide-by-slide summary.
+- `docs/survey_synthesis.md` - survey findings and limitations.
+- `docs/problem_hypothesis.md` - provisional segment/problem selection.
+- `docs/mvp_validation.md` - internal QA notes + real-user test protocol.
+- `docs/measurement_plan.md` - metric tree, targets and decision rules.
+- `docs/risk_register.md` - final risk register.
+- `docs/architecture.md` - architecture, data flow, fallbacks and privacy boundary.
+- `docs/test_results.md` - automated/app smoke tests and known limitations.
+- `docs/final_submission.md` - link pack and pre-submit checks.
+- `data/golden/golden_labels.json` and `data/golden/corrections.json`.
 
 ## Setup
 
-### 1. Create a virtual environment (recommended)
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-### 2. Install dependencies
-```powershell
 pip install -r requirements.txt
-```
-
-### 3. Configure environment
-Copy `.env.example` to `.env` and set values:
-```powershell
 Copy-Item .env.example .env
 ```
 
-Required for AI features:
-- `GROQ_API_KEY` — Groq API key for LLM classification/grounded answers.
-- `GROQ_MODEL` — default is `openai/gpt-oss-120b` (use a model available to your key).
+Set `GROQ_API_KEY` in `.env` for AI features. `GROQ_MODEL` defaults to `openai/gpt-oss-120b`. The discovery app keeps non-AI features available without a key; the MVP falls back to a rule-based plan.
 
-The apps still run with limited non-AI/rule-based fallback when no key is set.
+## Run locally
 
-## Run
-
-### Discovery engine dashboard
 ```powershell
-streamlit run app/streamlit_app.py
+python -m streamlit run app/streamlit_app.py
+python -m streamlit run app/mvp_app.py
 ```
 
-### Customer MVP (separate app)
+## Tests
+
 ```powershell
-streamlit run app/mvp_app.py
+python -m pytest -q
 ```
 
-## Current capabilities
-- CSV/JSON upload, schema validation, dedupe/cleaning, original text preservation, SQLite storage.
-- AI classification (Groq) into PRD themes/fields with explicit vs inferred repeat/non-return evidence.
-- Semantic search (Sentence Transformers + ChromaDB) with evidence-backed retrieval and keyword fallback.
-- Insight generation + opportunity prioritisation matrix.
-- AI Evidence Log: golden dataset labeling, AI-vs-human agreement, correction log, export.
-- KPI decomposition, survey/interview intake, problem definition workspace, delivery/testing/metrics/risk templates.
-- MVP prototype with guardrails (no booking/transactions, no unnecessary recommendations).
+Current result: **5 passed**. The tests cover ingestion/cleaning, evidence-backed insight shape and the committed evidence artifacts. They do not call the Groq API. The Streamlit smoke test (`python scripts/smoke_test_apps.py`) also passes 11 discovery pages and 4 deterministic MVP cases with **0 failures**.
 
-## Data & safety notes
-- Use only publicly accessible and permitted sources.
-- Do not upload private customer data or secrets.
-- Original source text is preserved during processing.
-- The system abstains when evidence is insufficient.
+## Regenerate the seed, deck and evidence log
 
-## Deploy (Streamlit Community Cloud)
-- Push repo to GitHub (`main` branch). Do **not** commit `.env`.
-- App file path (discovery engine): `app/streamlit_app.py`
-- For MVP, deploy as a separate Streamlit app with main file: `app/mvp_app.py`
-- Add Secrets in Streamlit Cloud:
-```toml
-GROQ_API_KEY = "..."
-GROQ_MODEL = "openai/gpt-oss-120b"
+```powershell
+$env:PYTHONPATH = "D:\Urban Company"
+python scripts\generate_submission_artifacts.py
 ```
+
+This writes the public seed JSON/CSV and renders the deck/evidence log with headless Chrome. Chrome is used only as the PDF renderer; the app does not depend on it at runtime.
+
+To re-run the batch classifier (resumable, checkpointed):
+
+```powershell
+$env:PYTHONPATH = "D:\Urban Company"
+python scripts\classify_records_batch.py --batch-size 5 --delay 30
+```
+
+## Deploy on Streamlit Community Cloud
+
+- Push the repo to GitHub (`main`). Do not commit `.env`.
+- Discovery app main file: `app/streamlit_app.py`.
+- MVP main file: `app/mvp_app.py` (separate app).
+- Add the secret:
+  ```toml
+  GROQ_API_KEY = "..."
+  GROQ_MODEL = "openai/gpt-oss-120b"
+  ```
+- The discovery app auto-seeds `data/seed/records_classified.json` if its database is empty.
 
 ## Repo layout
+
 ```text
-app/                  # Streamlit apps (discovery engine + MVP)
-src/                  # Core modules (ingestion, cleaning, classification, search, insights, evidence log)
-data/raw/             # Uploaded/raw datasets (not committed)
-data/processed/       # Processed outputs/DB/chroma (not committed)
-data/golden/          # Golden labels/corrections
-docs/                 # Notes/docs
-tests/                # Automated tests
-prd.md                # Product requirements
-master.md             # Implementation guide
+app/                  # Streamlit apps (discovery + separate MVP)
+src/                  # ingestion, cleaning, classification, search, insights, evidence log
+scripts/              # batch classifier + artifact generator
+data/raw/             # raw public data (local; not committed)
+data/processed/       # processed outputs/DB/chroma (local; not committed)
+data/seed/            # committed public demo seed
+data/golden/          # golden labels + correction log
+docs/                 # research, submission and validation documents
+tests/                # automated tests
+prd.md                # product requirements
+master.md             # implementation guide
 ```
+
+## Known limitations
+
+- Public reviews over-represent vocal and unhappy users; counts describe the sample, not the customer base.
+- City and service-category metadata is missing for many public records and is never invented.
+- Public feedback cannot measure an actual 90-day repeat rate.
+- The 24 golden labels are a lightweight internal review signal, not an independent audit or an accuracy study.
+- The survey has 9 responses; interviews and 3 real MVP user tests are still pending.
+- A production rollout would need private cohort data, support instrumentation and a proper experiment design.

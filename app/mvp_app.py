@@ -194,8 +194,8 @@ if result:
                 st.markdown(f"**{r.get('title','Recommendation')}** ({r.get('priority','')})")
                 st.write("Why:", r.get("why", ""))
                 st.write("Action:", r.get("action", ""))
-                if r.get("needs_validation"):
-                    st.caption("Needs validation with real users/domain context.")
+                if r.get("needs_validation") and str(r.get("priority", "")).lower() != "high":
+                    st.caption("Optional step — check whether it fits your situation.")
     st.info(result.get("no_unnecessary_booking", "No unnecessary service recommendations."))
     st.caption(result.get("evidence_note", "Prototype output; validate with real users."))
 

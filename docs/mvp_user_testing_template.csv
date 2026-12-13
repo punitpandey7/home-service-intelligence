@@ -1,0 +1,4 @@
+user_id,segment,scenario,initial_expectation,task_completed,observed_behaviour,confusion_or_friction,user_feedback,feature_usefulness,suggestions,next_iteration_change
+U1,"Urban household; UC service in last 3-6 months","Cleaning completed 2 months ago; everything seems fine","", "", "", "", "", "", "", ""
+U2,"Urban household; UC service in last 3-6 months","AC serviced 3 months ago; small new noise","", "", "", "", "", "", "", ""
+U3,"Urban household; UC service in last 3-6 months","Vague concern; no clear service history","", "", "", "", "", "", "", ""

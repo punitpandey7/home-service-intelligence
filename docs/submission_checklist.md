@@ -1,59 +1,79 @@
 ﻿# Submission Checklist
 
-Status date: 2026-12-12
+Status date: 2026-12-13
 
-Do not mark pending items complete without real evidence. This checklist covers deliverables and public accessibility.
+This checklist separates **done** from **still needs real evidence**. Do not mark a pending item complete without a genuine observation or response.
 
-## Deployed Applications
+## Deployed applications
+
 - [x] Discovery engine deployed publicly on Streamlit Community Cloud.
 - [x] Customer-facing MVP deployed separately on Streamlit Community Cloud.
-- [x] Public URLs added to README.
-- [ ] Public URLs added to the final submission document/deck.
+- [x] Public URLs added to README, deck and in-app workspace.
 - [x] Discovery engine and MVP are separate apps.
-- [x] MVP is not a generic chatbot; it produces a structured plan and abstains when context is insufficient.
+- [x] MVP is not a generic chatbot: it returns a structured plan, asks clarifying questions or abstains.
+- [x] Discovery app auto-seeds a committed public sample when Streamlit storage is empty.
+- [ ] Re-check both live URLs after the final redeploy (do this immediately before submitting).
 
-## Core Product Artifacts
-- [x] PRD-aligned discovery engine: ingestion, cleaning, storage, classification, semantic search, insights, opportunity scoring.
+## Core product artifacts
+
+- [x] PRD-aligned discovery engine: ingestion, cleaning, storage, classification, semantic search, insights and opportunity scoring.
 - [x] Evidence traceability: original text and public source URL retained per record.
-- [x] AI Evidence Log with labels, AI-vs-human evaluation, correction log and exports.
+- [x] AI Evidence Log with sources, golden labels, AI-vs-human review, insight evidence, correction log, limitations and export.
 - [x] Business KPI decomposition with North Star, leading indicator, product outcome and guardrails.
 - [x] Primary Research Integration page for survey CSV and interview notes.
-- [x] Problem Definition Workspace.
-- [x] Delivery Workspace with MVP user-testing template, success metrics, risk register, presentation outline and this checklist.
+- [x] Problem Definition Workspace with the current provisional selection shown read-only.
+- [x] Delivery Workspace with MVP test template, success metrics, risk register, presentation summary and this checklist.
+- [x] Architecture notes and fallback behaviour documented.
 
-## Research Evidence
-- [x] Public feedback dataset collected from permitted public sources (189 collected; 170 usable after dedupe).
+## Research evidence
+
+- [x] Public feedback dataset collected from permitted public sources: 189 collected; 170 usable after cleaning/dedupe.
 - [x] Known limitations and source bias documented.
-- [ ] Classification completed for all usable records (current: 123/170 classified; 47 pending due to Groq daily token limit).
-- [x] Survey responses collected and synthesized (9 responses in `docs/survey_responses.csv` + `docs/survey_synthesis.md`; below 10-15 target, directional only).
-- [ ] Interview notes synthesised with source labels (4 respondents open to follow-up; no interviews completed yet).
-- [x] Provisional target segment and problem selected from evidence (`docs/problem_hypothesis.md`; pending more validation).
-- [x] 24 manual golden-dataset labels created (`data/golden/golden_labels.json`, evidence-based review).
-- [x] 3 genuine AI correction examples created (`data/golden/corrections.json`).
-- [x] Contradictory evidence reviewed and documented (e.g., "no need" / local-provider preference / satisfied repeaters vs non-return complaints).
+- [x] Classification completed for all 170 usable records (see `data/processed/records_classified.json`).
+- [x] Committed public seed created for the demo (`data/seed/records_classified.json` and `.csv`).
+- [x] Survey responses collected and synthesised: 9 responses; directional only, below the 10-15 target.
+- [ ] Collect at least 6 more survey responses (target 15+) and 2-3 interviews.
+- [x] Golden labels: 24 labels prepared from real records with review notes.
+- [x] Correction log: 3 genuine AI corrections with reason.
+- [x] AI-vs-human agreement calculated and displayed, with a clear warning that it is not an accuracy study.
+- [x] Problem/segment documented as provisional, with assumptions requiring validation.
+- [x] Survey synthesis and limitations documented.
+- [x] Internal QA walkthroughs documented separately from user research.
+- [ ] 3 real external MVP user tests with notes in the exported template.
+- [ ] A second MVP iteration based on real user observations.
 
-## MVP Validation
-- [ ] At least 3 real users tested.
-- [ ] User-test observations recorded in the exported template.
-- [ ] Usefulness, trust and unnecessary-recommendation feedback recorded.
-- [ ] Iteration changes documented.
-- [ ] No fabricated test results or testimonials.
+## Submission files
 
-## Metrics and Risks
-- [x] Success metric definitions include AI-agent and customer-welfare guardrails.
-- [x] Risk register covers hallucination, wrong tool/action, unnecessary recommendations, low adoption and privacy.
-- [ ] Risk register updated for the final selected MVP and segment.
-- [ ] Measurement plan and frequency finalised.
+- [x] 10-slide deck at `docs/submission_deck.pdf` (message-led titles, links, real evidence, pending items visible).
+- [x] AI Evidence Log at `docs/AI_Evidence_Log.pdf` (formatted, citation-linked, one document).
+- [x] Deck and evidence log are committed to the public repository.
+- [x] Automated tests pass (`5 passed`); Streamlit smoke test passes 11 discovery pages + 4 deterministic MVP cases with `0 failures`.
+- [x] Deck PDF is text-based, exactly 10 slides, and meaningful text is at least 14 pt.
+- [ ] Upload the deck/evidence log to the submission form (if the form requires a separate upload).
+- [ ] Share the evidence log with “anyone with the link” access (GitHub public URL is available; Google Drive/Docs is an alternative if required by the form).
+- [ ] Submit both live app URLs and the evidence-log link before the deadline.
 
-## Presentation
-- [x] Draft maximum-10-slide outline created (`docs/presentation_summary.md`).
-- [ ] Pending placeholders replaced with real evidence where still marked.
-- [ ] Hyperlinks to discovery engine, MVP, Evidence Log and research included.
-- [ ] Deck verified: at most 10 slides, message-led titles, at least 14 pt text, accessible colours, under 40 MB.
-- [ ] No personal names and no NextLeap/graduation branding.
+## Safety and compliance
 
-## Security and Privacy
-- [x] `.env` is gitignored and not committed.
-- [x] No Urban Company account access, private data, bookings, payments or customer contact.
-- [x] No discounts, coupons, memberships, pricing changes or professional-earnings changes used as solutions.
-- [ ] Final public links re-checked after the last deployment.
+- [x] Public/permitted data only; no logged-in scraping or private UC access.
+- [x] No bookings, transactions, payments, professional contact or customer contact in the MVP.
+- [x] No discounts, coupons, memberships, pricing changes or professional-earnings changes as solutions.
+- [x] No fabricated quotes, URLs, statistics, survey responses, testimonials or user tests.
+- [x] AI outputs are labelled as observed evidence, hypothesis or requiring validation.
+- [x] The system can abstain when evidence is insufficient.
+- [x] `.env` and API keys are not committed.
+- [x] No personal names, NextLeap/graduation branding or personal-brand content in the submission deck.
+
+## Known gaps at submission
+
+1. **3 real external MVP user tests are not done.** Internal QA is complete and documented, but it is not a substitute.
+2. **Survey is 9 responses.** It is directional, not representative. Six more responses and 2-3 interviews are still needed.
+3. **No private retention data.** The 90-day repeat rate is defined and decomposed, but not measured.
+4. **Golden labels are not independently audited.** They are a lightweight internal review signal.
+
+## Final link check
+
+- Discovery engine: https://home-service-intelligence-uudbkzwapptfkrahfbtvvps.streamlit.app/
+- MVP: https://home-service-intelligence-ehmdyfrmbwncutuyougjeb.streamlit.app/
+- AI Evidence Log: https://github.com/punitpandey7/home-service-intelligence/blob/main/docs/AI_Evidence_Log.pdf
+- Deck: https://github.com/punitpandey7/home-service-intelligence/blob/main/docs/submission_deck.pdf

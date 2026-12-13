@@ -78,6 +78,19 @@ def safe_str(value: Any) -> str:
     return str(value).strip()
 
 
+def normalize_meta_value(value: Any) -> str:
+    """Normalize metadata fields without treating a real review word as empty.
+
+    CSV round-trips often turn a blank city/category into the literal string
+    "nan". Metadata must be displayed as unknown, not as a fake category.
+    Do not use this for original_text.
+    """
+    text = safe_str(value)
+    if text.lower() in {"", "nan", "none", "null", "<na>", "n/a", "na", "unknown"}:
+        return ""
+    return text
+
+
 def normalize_columns(df: pd.DataFrame) -> pd.DataFrame:
     renamed = {}
     lower_cols = {c.lower().strip(): c for c in df.columns}
@@ -126,7 +139,7 @@ def coerce_record_df(df: pd.DataFrame, default_source_platform: str = "uploaded_
 
     # Keep unknowns as empty strings (do not invent values).
     for col in ["service_category", "city", "language", "publication_date"]:
-        out[col] = out[col].apply(safe_str)
+        out[col] = out[col].apply(normalize_meta_value)
 
     return out
 

@@ -5,7 +5,7 @@ from typing import Any
 
 import pandas as pd
 
-from .utils import clean_text, safe_str, utc_now_iso
+from .utils import clean_text, normalize_meta_value, safe_str, utc_now_iso
 
 
 SPAM_PATTERNS = [
@@ -126,6 +126,12 @@ def clean_records(records: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], 
         df["original_text"] = ""
     if "original_url" not in df.columns:
         df["original_url"] = ""
+
+    # Normalize metadata sentinels such as "nan" that appear after CSV round-trips.
+    for col in ["source_platform", "service_category", "city", "publication_date", "source_type"]:
+        if col not in df.columns:
+            df[col] = ""
+        df[col] = df[col].apply(normalize_meta_value)
 
     df["original_text"] = df["original_text"].apply(safe_str)
     df["cleaned_text"] = df["original_text"].apply(clean_text)
