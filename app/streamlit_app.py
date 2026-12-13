@@ -17,7 +17,8 @@ from src.cleaning import clean_records
 from src.classification import classify_records
 from src.ingestion import ingest_uploaded_file
 from src.storage import clear_records, export_records, init_db, load_records, load_records_df, upsert_records
-from src.utils import normalize_meta_value, utc_now_iso
+from src.metadata import normalize_meta_value
+from src.utils import utc_now_iso
 from src.vector_store import index_records, keyword_search, semantic_search
 from src.insights import generate_theme_insights, llm_enrich_insight
 from src.evidence_log import load_golden_labels, save_golden_labels, upsert_golden_label, load_corrections, add_correction, evaluate_golden, build_evidence_log_payload

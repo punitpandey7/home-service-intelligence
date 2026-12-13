@@ -5,7 +5,8 @@ from typing import Any
 
 import pandas as pd
 
-from .utils import clean_text, normalize_meta_value, safe_str, utc_now_iso
+from .metadata import normalize_meta_value
+from .utils import clean_text, safe_str, utc_now_iso
 
 
 SPAM_PATTERNS = [

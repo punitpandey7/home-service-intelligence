@@ -27,7 +27,8 @@ from src.classification import (
     THEME_TAXONOMY,
 )
 from src.cleaning import clean_records
-from src.utils import normalize_meta_value, safe_str, utc_now_iso
+from src.metadata import normalize_meta_value
+from src.utils import safe_str, utc_now_iso
 
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env", override=True)

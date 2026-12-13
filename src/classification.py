@@ -7,7 +7,8 @@ from typing import Any
 
 from dotenv import load_dotenv
 
-from .utils import normalize_meta_value, safe_str, utc_now_iso
+from .metadata import normalize_meta_value
+from .utils import safe_str, utc_now_iso
 
 load_dotenv()
 

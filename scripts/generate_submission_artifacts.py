@@ -19,7 +19,7 @@ import pandas as pd
 
 from src.evidence_log import evaluate_golden, load_corrections, load_golden_labels
 from src.insights import generate_theme_insights
-from src.utils import normalize_meta_value
+from src.metadata import normalize_meta_value
 
 
 ROOT = Path(__file__).resolve().parents[1]
