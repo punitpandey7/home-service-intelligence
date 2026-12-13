@@ -39,3 +39,7 @@ docs/_*.pdf
 
 # Logs
 *.log
+
+# Local assignment/instruction files (not submission artifacts)
+prd.md
+master.md
