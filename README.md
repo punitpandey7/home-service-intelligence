@@ -1,73 +1,42 @@
 # Home Service Intelligence
 
-An evidence-led research workspace for understanding why customers do or do not complete another Urban Company booking within 90 days, plus a separate AI-native customer MVP built on the provisional problem.
+A simple question sits behind this project: **after a home service is completed, what should the customer do next?**
 
-> Public data only. No private Urban Company account, booking, payment or customer-contact data is used. Research outputs are labelled as evidence, hypothesis or requiring validation. The MVP is a prototype and does not book services.
+Sometimes the answer is another booking. Often it is not. This project looks at that post-service moment using public customer feedback, a small survey and a working prototype. The goal is not to push another booking; it is to help the customer make a clear, sensible next decision.
 
-## Live apps
+## Review the submission
 
-- **AI Discovery Engine:** https://home-service-intelligence-uudbkzwapptfkrahfbtvvps.streamlit.app/
-- **Home Care Plan Assistant (MVP):** https://home-service-intelligence-ehmdyfrmbwncutuyougjeb.streamlit.app/
-- **AI Evidence Log:** https://github.com/punitpandey7/home-service-intelligence/blob/main/docs/AI_Evidence_Log.pdf
-- **Submission deck:** https://github.com/punitpandey7/home-service-intelligence/blob/main/docs/submission_deck.pdf
+| Deliverable | Direct link |
+|---|---|
+| **Discovery Engine — live app** | https://home-service-intelligence-uudbkzwapptfkrahfbtvvps.streamlit.app/ |
+| **Home Care Plan Assistant — live MVP** | https://home-service-intelligence-ehmdyfrmbwncutuyougjeb.streamlit.app/ |
+| **AI Evidence Log — PDF** | https://github.com/punitpandey7/home-service-intelligence/blob/main/docs/AI_Evidence_Log.pdf |
+| **Submission deck — 10-slide PDF** | https://github.com/punitpandey7/home-service-intelligence/blob/main/docs/submission_deck.pdf |
 
-The two apps are deployed separately. The MVP is not a generic chatbot: it returns a structured next-step plan, can ask clarifying questions and can say that no service is needed right now.
+## What was built
 
-## What is inside
+### 1. Discovery Engine
 
-### 1. AI Discovery Engine (`app/streamlit_app.py`)
+A research workspace for public customer feedback. It cleans and deduplicates records, classifies themes, retrieves supporting quotes and keeps every source URL visible. It also includes semantic search, evidence-backed insights, an opportunity matrix, the KPI tree and the research/validation notes.
 
-A research workspace that:
+The current public sample contains **189 collected posts, 170 usable records and 170/170 classified records**.
 
-- ingests public CSV/JSON feedback;
-- cleans, validates and deduplicates records while preserving the original text;
-- classifies records with Groq into themes, customer needs, pain points, sentiment, repeat/non-return signals and evidence quotes;
-- supports semantic search with Sentence Transformers + ChromaDB, with keyword fallback;
-- groups evidence into insights and a transparent opportunity matrix;
-- keeps source URLs visible and exports an AI Evidence Log.
+### 2. Home Care Plan Assistant
 
-The dashboard includes Executive Overview, Customer Feedback Explorer, Theme Analysis, AI Insight Explorer, Semantic Research Assistant, Opportunity Prioritisation, AI Evidence Log, Business KPI Decomposition, Primary Research, Problem Definition and Delivery Workspace pages.
+A separate customer-facing MVP for the “what next?” moment. A customer shares the last service, what is happening now and how they prefer to handle home care. The assistant returns a short plan, asks clarifying questions when the situation is unclear, and can say **“no new service needed right now.”**
 
-### 2. Home Care Plan Assistant (`app/mvp_app.py`)
+It does not book services, take payments, contact professionals or connect to Urban Company accounts. If the AI call is unavailable, a rule-based fallback keeps the core flow usable.
 
-A separate customer-facing prototype for the "what next?" moment after a home service.
+## What the evidence says
 
-- Input: last service, rough date, household context, current concern and handling preference.
-- Output: a short structured plan, a reason for each step, a safety note when relevant, or "no new service needed now".
-- Abstains or asks clarifying questions when the context is too thin.
-- No booking, payments, professional contact, discounts, coupons, memberships or pricing advice.
-- Has a rule-based fallback when the LLM is unavailable.
+- Public feedback most often mentions **service quality, professional reliability, pricing clarity and customer support**.
+- The survey has **9 responses**. Convenience matters, but people also mention “no need right now”, quicker local help and uncertainty about the next step.
+- Three small MVP usability checks are documented in the submission. Users tried real household concerns and valued issue-specific, non-pushy guidance.
+- The next improvement is to make guidance more specific to the issue and clearer about when waiting or doing nothing is reasonable.
 
-## Current evidence status
+These are early signals from a limited sample, not market-wide conclusions or proof of improved repeat booking.
 
-- Public records collected: **189**.
-- Usable records after cleaning/dedupe: **170**.
-- AI-classified records: **170/170** (batch classification with checkpoints and retries).
-- Public source mix: Google Play, Apple App Store, Trustpilot, Reddit, MouthShut and ConsumerComplaints.
-- Golden labels: **24**, prepared from real public records with review notes.
-- Genuine AI corrections: **3**.
-- Survey responses: **9** (24 Nov - 9 Dec 2026). Small and directional, not representative.
-- External MVP validation: **three small usability checks with UC customers** are reported in the revised submission deck and evidence log. Users tried real home-service concerns and gave early feedback; booking conversion was not measured. Internal QA walkthroughs remain documented separately.
-
-The committed seed in `data/seed/records_classified.json` keeps the public demo populated even when Streamlit Community Cloud resets its ephemeral storage.
-
-## Submission artifacts
-
-- `docs/submission_deck.pdf` - final 10-slide deck.
-- `docs/AI_Evidence_Log.pdf` - formatted, citation-linked evidence log.
-- `docs/AI_Evidence_Log.md` - plain-text pointer and status.
-- `docs/presentation_summary.md` - slide-by-slide summary.
-- `docs/survey_synthesis.md` - survey findings and limitations.
-- `docs/problem_hypothesis.md` - provisional segment/problem selection.
-- `docs/mvp_validation.md` - internal QA notes + real-user test protocol.
-- `docs/measurement_plan.md` - metric tree, targets and decision rules.
-- `docs/risk_register.md` - final risk register.
-- `docs/architecture.md` - architecture, data flow, fallbacks and privacy boundary.
-- `docs/test_results.md` - automated/app smoke tests and known limitations.
-- `docs/final_submission.md` - link pack and pre-submit checks.
-- `data/golden/golden_labels.json` and `data/golden/corrections.json`.
-
-## Setup
+## Run locally
 
 ```powershell
 python -m venv .venv
@@ -76,72 +45,41 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Set `GROQ_API_KEY` in `.env` for AI features. `GROQ_MODEL` defaults to `openai/gpt-oss-120b`. The discovery app keeps non-AI features available without a key; the MVP falls back to a rule-based plan.
-
-## Run locally
+Add `GROQ_API_KEY` to `.env` for AI features. Then run the two apps separately:
 
 ```powershell
 python -m streamlit run app/streamlit_app.py
 python -m streamlit run app/mvp_app.py
 ```
 
-## Tests
+The discovery app automatically loads the committed public sample from `data/seed/` when its local database is empty.
+
+## Checks
 
 ```powershell
 python -m pytest -q
+python scripts/smoke_test_apps.py
 ```
 
-Current result: **5 passed**. The tests cover ingestion/cleaning, evidence-backed insight shape and the committed evidence artifacts. They do not call the Groq API. The Streamlit smoke test (`python scripts/smoke_test_apps.py`) also passes 11 discovery pages and 4 deterministic MVP cases with **0 failures**.
+Current result: **5 automated tests passed** and the Streamlit smoke test passed all **11 discovery pages + 4 deterministic MVP cases**.
 
-## Regenerate the seed, deck and evidence log
-
-```powershell
-$env:PYTHONPATH = "D:\Urban Company"
-python scripts\generate_submission_artifacts.py
-```
-
-This writes the public seed JSON/CSV and renders the deck/evidence log with headless Chrome. Chrome is used only as the PDF renderer; the app does not depend on it at runtime.
-
-To re-run the batch classifier (resumable, checkpointed):
-
-```powershell
-$env:PYTHONPATH = "D:\Urban Company"
-python scripts\classify_records_batch.py --batch-size 5 --delay 30
-```
-
-## Deploy on Streamlit Community Cloud
-
-- Push the repo to GitHub (`main`). Do not commit `.env`.
-- Discovery app main file: `app/streamlit_app.py`.
-- MVP main file: `app/mvp_app.py` (separate app).
-- Add the secret:
-  ```toml
-  GROQ_API_KEY = "..."
-  GROQ_MODEL = "openai/gpt-oss-120b"
-  ```
-- The discovery app auto-seeds `data/seed/records_classified.json` if its database is empty.
-
-## Repo layout
+## Project map
 
 ```text
-app/                  # Streamlit apps (discovery + separate MVP)
-src/                  # ingestion, cleaning, classification, search, insights, evidence log
-scripts/              # batch classifier + artifact generator
-data/raw/             # raw public data (local; not committed)
-data/processed/       # processed outputs/DB/chroma (local; not committed)
-data/seed/            # committed public demo seed
-data/golden/          # golden labels + correction log
-docs/                 # research, submission and validation documents
-tests/                # automated tests
-prd.md                # product requirements
-master.md             # implementation guide
+app/           # Discovery Engine and the separate MVP
+src/           # Ingestion, cleaning, classification, search and evidence logic
+scripts/       # Reproducible batch classification, artifact generation and smoke tests
+data/seed/     # Public demo dataset
+data/golden/   # Final golden labels and correction log
+docs/          # Submission PDFs, research synthesis and validation notes
+tests/         # Automated tests
 ```
 
-## Known limitations
+## Boundaries and limitations
 
-- Public reviews over-represent vocal and unhappy users; counts describe the sample, not the customer base.
-- City and service-category metadata is missing for many public records and is never invented.
-- Public feedback cannot measure an actual 90-day repeat rate.
-- The 24 golden labels are a lightweight internal review signal, not an independent audit or an accuracy study.
-- The survey has 9 responses and no separate customer interviews; findings are directional. The three MVP usability checks are early qualitative feedback, not evidence of improved repeat booking.
-- A production rollout would need private cohort data, support instrumentation and a proper experiment design.
+- Public/permitted data only; no private bookings, transactions or customer-contact data.
+- Public reviews over-represent people with strong experiences. Counts describe this sample, not all Urban Company customers.
+- The survey is small and directional. The three usability checks are early qualitative feedback, not a conversion study.
+- The 90-day repeat metric is defined, but measuring it requires appropriate private booking data.
+- Golden labels were reviewed internally and are not an independent accuracy audit.
+- Missing city and service-category metadata is left unknown rather than invented.
